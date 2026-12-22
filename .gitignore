@@ -2,3 +2,8 @@
 
 *.env
 !.env.example
+
+*frontendnotes.md
+*backendnotes.md
+
+*/certs

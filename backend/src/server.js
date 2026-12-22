@@ -1,0 +1,29 @@
+import express from "express";
+import dotenv from "dotenv";
+import errorHandler from "./middlewares/errorHandler.js";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import authRoutes from "./modules/auth/auth.routes.js";
+import healthRoutes from "./modules/health/health.routes.js"
+dotenv.config();
+const PORT = process.env.PORT || 5001;
+const app = express();
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  }),
+);
+
+app.use(express.json());
+app.use(cookieParser())
+
+app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use(errorHandler);
+
+app.listen(PORT, () => {
+  console.log(`Server running at ${PORT}`);
+});
