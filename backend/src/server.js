@@ -5,9 +5,11 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./modules/auth/auth.routes.js";
 import healthRoutes from "./modules/health/health.routes.js"
+
 dotenv.config();
 const PORT = process.env.PORT || 5001;
 const app = express();
+
 
 app.use(
   cors({
