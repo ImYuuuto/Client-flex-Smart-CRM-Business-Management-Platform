@@ -1,12 +1,8 @@
-import { getCurrentUser, loginUser, registerCompany } from "./auth.service.js";
+import { getCurrentUser, loginUser, registerUser } from "./auth.service.js";
 
 export const register = async (req, res, next) => {
   try {
-    const { token, user } = await registerCompany(req.body);
-
-    res.cookie("token", token, {
-      httpOnly: true,
-    });
+    const user = await registerUser(req.body);
 
     res.status(201).json({
       success: true,
@@ -37,7 +33,7 @@ export const login = async (req, res, next) => {
 
 export const getMe = async (req, res, next) => {
   try {
-    const user  = await getCurrentUser(req.user.id);
+    const user = await getCurrentUser(req.user.id);
 
     res.status(200).json({
       success: true,

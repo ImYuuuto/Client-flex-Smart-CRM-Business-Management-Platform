@@ -5,8 +5,8 @@ const authStore = create((set) => ({
   user: null,
   loading: false,
   checkingAuth: true,
-  //LOGIN A USER
 
+  //LOGIN A USER
   login: async (data) => {
     set({ loading: true });
 
@@ -25,24 +25,21 @@ const authStore = create((set) => ({
   },
 
   // REGISTER A COMPANY
-
   register: async (data) => {
     set({ loading: true });
 
     try {
       const result = await register(data);
-      set({
-        loading: false,
-      });
+
       return result;
     } catch (error) {
-      set({ loading: false });
       throw error;
+    } finally {
+      set({ loading: false });
     }
   },
 
   // GET ME
-
   checkAuth: async () => {
     set({ checkingAuth: true });
 

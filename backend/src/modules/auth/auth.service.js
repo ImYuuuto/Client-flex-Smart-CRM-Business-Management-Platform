@@ -3,15 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import AppError from "../../utils/AppError.js";
 
-// FIND USER BY EMAIL
-
-const findUserByEmail = async (email) => {
-  const [existing] = await db.execute("SELECT id FROM users WHERE email = ?", [
-    email,
-  ]);
-
-  return existing;
-};
+// Find by ID
 const findUserById = async (id) => {
   const [existing] = await db.execute(
     `SELECT
@@ -33,61 +25,75 @@ const findUserById = async (id) => {
 
 // REGISTER COMPANY
 
-export const registerCompany = async (data) => {
-  const { companyName, name, email, password } = data;
+export const registerUser = async (data) => {
+  const { company, admin } = data;
 
-  const existing = findUserByEmail(email);
-  if (existing.length > 0) {
-    throw new AppError("EMAIL_ALREADY_EXISTS", 409);
-  }
-  const hashedPassword = await bcrypt.hash(password, 12);
   const connection = await db.getConnection();
 
   try {
     await connection.beginTransaction();
 
+    // check if the admin already exist
+    const [users] = await connection.execute(
+      "SELECT id FROM users WHERE email = ? ",
+      [admin.email],
+    );
+
+    if (users.length > 0) {
+      throw new AppError("EMAIL_ALREADY_EXISTS", 409);
+    }
+    // hash the pass
+    const hashedPassword = await bcrypt.hash(
+      admin.password,
+      Number(process.env.BCRYPT_SALT_ROUNDS),
+    );
+
+    // inset company
+
     const [companyResult] = await connection.execute(
-      `INSERT INTO companies (name, email) VALUES (?, ?)`,
-      [companyName, email],
+      `INSERT INTO companies (name, email, phone, address, city)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        company.name,
+        company.email,
+        company.phone || null,
+        company.address || null,
+        company.city || null,
+      ],
     );
 
     const companyId = companyResult.insertId;
 
-    const [userResult] = await connection.execute(
-      `INSERT INTO users
-         (company_id, name, email, password, role)
-       VALUES (?, ?, ?, ?, 'admin')`,
-      [companyId, name, email, hashedPassword],
+    // insert admin
+    const [adminResult] = await connection.execute(
+      `INSERT INTO users (company_id, name, email, password, role, phone)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        companyId,
+        admin.name,
+        admin.email,
+        hashedPassword,
+        "admin",
+        admin.phone || null,
+      ],
     );
 
+    // confirm commit
     await connection.commit();
 
-    const user = {
-      id: userResult.insertId,
-      company_id: companyId,
-      name,
-      email,
-      role: "admin",
-    };
-
-    const token = jwt.sign(
-      {
-        id: user.id,
-        company_id: user.company_id,
-        role: user.role,
-      },
-      process.env.JWT_SECRET,
-      {
-        expiresIn: process.env.JWT_EXPIRES_IN || "7d",
-      },
-    );
-
     return {
-      token,
-      user,
+      id: adminResult.insertId,
+      company_id: companyId,
+      name: admin.name,
+      email: admin.email,
+      role: "admin",
     };
   } catch (error) {
     await connection.rollback();
+    if (error.code === "ER_DUP_ENTRY") {
+      throw new AppError("EMAIL_ALREADY_EXISTS", 409);
+    }
+
     throw error;
   } finally {
     connection.release();
