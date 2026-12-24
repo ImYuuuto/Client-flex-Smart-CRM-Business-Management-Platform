@@ -1,14 +1,17 @@
 import { create } from "zustand";
-import authService from "../services/authService";
+import { login, register, getMe, logout } from "../services/authService";
 
 const authStore = create((set) => ({
   user: null,
   loading: false,
+  checkingAuth: true,
+  //LOGIN A USER
+
   login: async (data) => {
     set({ loading: true });
 
     try {
-      const result = await authService.login(data);
+      const result = await login(data);
 
       set({
         user: result.data,
@@ -18,6 +21,56 @@ const authStore = create((set) => ({
     } catch (error) {
       set({ loading: false });
       throw error;
+    }
+  },
+
+  // REGISTER A COMPANY
+
+  register: async (data) => {
+    set({ loading: true });
+
+    try {
+      const result = await register(data);
+      set({
+        loading: false,
+      });
+      return result;
+    } catch (error) {
+      set({ loading: false });
+      throw error;
+    }
+  },
+
+  // GET ME
+
+  checkAuth: async () => {
+    set({ checkingAuth: true });
+
+    try {
+      const result = await getMe();
+
+      set({
+        user: result.data,
+      });
+    } catch (error) {
+      set({ user: null });
+    } finally {
+      set({ checkingAuth: false });
+    }
+  },
+
+  //LOG OUT
+  logout: async () => {
+    set({ loading: true });
+
+    try {
+      await logout();
+
+      set({ user: null });
+    } catch (error) {
+      throw error;
+    } finally {
+      set({ loading: false });
     }
   },
 }));

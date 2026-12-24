@@ -1,41 +1,43 @@
+import { Link } from "react-router-dom";
+
 const Navbar = () => {
   return (
     <header className="w-full bg-slate-950 text-slate-200">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-10">
         <div className="flex items-center gap-14">
-          <a
-            href="#"
+          <Link
+            to="/discover"
             className="flex items-center gap-4 text-xl font-bold tracking-tight text-white"
           >
             <span className="h-11 w-11 shrink-0 rounded-full bg-sky-300" />
             <span>Task Flow</span>
-          </a>
+          </Link>
 
           <ul className="flex items-center gap-8 text-[15px] font-medium text-slate-300">
             <li>
-              <a href="#discover" className="hover:text-white">
+              <Link to="/discover" className="hover:text-white">
                 Discover
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#about" className="hover:text-white">
+              <Link to="/about" className="hover:text-white">
                 About Us
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#contact" className="hover:text-white">
+              <Link to="/contact" className="hover:text-white">
                 Contact
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
 
-        <a
-          href="#join"
-          className="inline-flex items-center justify-center rounded-xl bg-rose-300 px-7 py-3 text-[15px] font-medium text-gray-900 hover:bg-rose-400"
+        <Link
+          to="/join-us"
+          className="inline-flex items-center justify-center rounded-xl bg-rose-300 px-7 py-2 text-[15px] font-medium text-gray-900 hover:bg-rose-400"
         >
           Join Us
-        </a>
+        </Link>
       </nav>
     </header>
   );

@@ -1,8 +1,8 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { loginSchema } from "../schemas/authSchema";
 import useAuthStore from "../store/authStore";
 import { useState } from "react";
-const AuthForm = () => {
+const LoginForm = () => {
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
   const loading = useAuthStore((state) => state.loading);
@@ -37,11 +37,14 @@ const AuthForm = () => {
     }
 
     setErrors({});
-    navigate("/dashboard");
+
     try {
       await login(validation.data);
+      navigate("/dashboard");
     } catch (error) {
-      console.error(error);
+      setErrors({
+        general: error.response?.data?.message || "Login failed",
+      });
     }
   };
 
@@ -91,6 +94,9 @@ const AuthForm = () => {
             </p>
           )}
         </div>
+        {errors.general && (
+          <p className="text-sm font-medium text-red-600">{errors.general}</p>
+        )}
         <button
           disabled={loading}
           type="submit"
@@ -102,15 +108,15 @@ const AuthForm = () => {
 
       <p className="mt-6 text-center text-sm text-slate-700">
         Want to add your company?{" "}
-        <a
-          href="#signup"
+        <Link
+          to={"/join-us"}
           className="font-medium text-sky-700 underline hover:text-sky-800"
         >
           Join Us
-        </a>
+        </Link>
       </p>
     </div>
   );
 };
 
-export default AuthForm;
+export default LoginForm;

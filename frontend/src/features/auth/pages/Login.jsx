@@ -1,7 +1,8 @@
 import Navbar from "../../../shared/Navbar";
-import AuthForm from "../components/AuthForm";
+import LoginForm from "../components/LoginForm";
 
 const Login = () => {
+  
   return (
     <>
       <Navbar />
@@ -12,7 +13,7 @@ const Login = () => {
             Streamline your client workflows and tasks
           </p>
         </div>
-        <AuthForm />
+        <LoginForm />
       </div>
     </>
   );

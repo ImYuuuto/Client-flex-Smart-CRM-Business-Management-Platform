@@ -3,19 +3,43 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import AppError from "../../utils/AppError.js";
 
+// FIND USER BY EMAIL
+
+const findUserByEmail = async (email) => {
+  const [existing] = await db.execute("SELECT id FROM users WHERE email = ?", [
+    email,
+  ]);
+
+  return existing;
+};
+const findUserById = async (id) => {
+  const [existing] = await db.execute(
+    `SELECT
+        u.id,
+        u.company_id,
+        u.name,
+        u.email,
+        u.role,
+        u.is_active,
+        c.is_active AS company_active
+     FROM users u
+     INNER JOIN companies c ON u.company_id = c.id
+     WHERE u.id = ?`,
+    [id],
+  );
+
+  return existing;
+};
+
 // REGISTER COMPANY
 
 export const registerCompany = async (data) => {
   const { companyName, name, email, password } = data;
 
-  const [existing] = await db.execute("SELECT id FROM users WHERE email = ?", [
-    email,
-  ]);
-
+  const existing = findUserByEmail(email);
   if (existing.length > 0) {
     throw new AppError("EMAIL_ALREADY_EXISTS", 409);
   }
-
   const hashedPassword = await bcrypt.hash(password, 12);
   const connection = await db.getConnection();
 
@@ -72,7 +96,7 @@ export const registerCompany = async (data) => {
 
 // LOGIN
 
-export const loginUser = async ({email, password}) => {
+export const loginUser = async ({ email, password }) => {
   const [users] = await db.execute(
     `SELECT
         u.id,
@@ -122,4 +146,24 @@ export const loginUser = async ({email, password}) => {
     token,
     user: safeUser,
   };
+};
+
+// GET CURRENT USER
+
+export const getCurrentUser = async (id) => {
+  const existing = await findUserById(id);
+
+  if (existing.length === 0) {
+    throw new AppError("USER_NOT_FOUND", 404);
+  }
+
+  const user = existing[0];
+
+  if (!user.is_active || !user.company_active) {
+    throw new AppError("ACCOUNT_DISABLED", 403);
+  }
+
+  const { is_active, company_active, ...safeUser } = user;
+
+  return safeUser;
 };
