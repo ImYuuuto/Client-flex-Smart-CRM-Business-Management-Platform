@@ -26,10 +26,14 @@ function App() {
         <Route path="/discover" element={<Discover />} />
         <Route path="/about" element={<About />} />
 
-        {/* PRotected routes */}
+        {/* Protected routes */}
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          {/* admin routes */}
+          <Route element={<RoleRoute allowedRoles={["admin"]} />}>
+          {/* routes here */}
+          </Route>
         </Route>
       </Routes>
       <Footer />
