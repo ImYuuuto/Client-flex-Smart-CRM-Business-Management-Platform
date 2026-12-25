@@ -4,8 +4,9 @@ import errorHandler from "./middlewares/errorHandler.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./modules/auth/auth.routes.js";
-import healthRoutes from "./modules/health/health.routes.js"
+import healthRoutes from "./modules/health/health.routes.js";
 import taskRoutes from "./modules/tasks/tasks.routes.js";
+import customerRoutes from "./modules/customers/customers.routes.js";
 
 dotenv.config();
 const PORT = process.env.PORT || 5001;
@@ -19,11 +20,12 @@ app.use(
 );
 
 app.use(express.json());
-app.use(cookieParser())
+app.use(cookieParser());
 
 app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/customers", customerRoutes);
 
 app.use(errorHandler);
 

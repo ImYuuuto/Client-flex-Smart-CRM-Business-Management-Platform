@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { ClipboardList, LogOut, UserRound } from "lucide-react";
+import { ClipboardList, LogOut, UserRound, Users } from "lucide-react";
 
 const Sidebar = ({ user, onLogout }) => {
   const links = [
@@ -7,6 +7,11 @@ const Sidebar = ({ user, onLogout }) => {
       label: "Tasks",
       path: "/tasks",
       icon: ClipboardList,
+    },
+    {
+      label: "Customers",
+      path: "/customers",
+      icon: Users,
     },
   ];
 
