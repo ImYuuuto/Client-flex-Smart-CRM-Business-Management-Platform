@@ -3,7 +3,7 @@ import Navbar from "../../../shared/Navbar";
 const About = () => {
   return (
     <>
-      <Navbar />
+
       <main className="bg-stone-50">
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-10">
           <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">

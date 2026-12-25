@@ -3,7 +3,7 @@ import Navbar from "../../../shared/Navbar";
 const Contact = () => {
   return (
     <>
-      <Navbar/>
+
       <main className="bg-stone-50">
         {/* Header */}
         <div className="max-w-6xl mx-auto px-6 pt-16 pb-10">

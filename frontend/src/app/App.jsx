@@ -1,14 +1,26 @@
+import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
-import Login from "../features/auth/pages/login";
-import Footer from "../shared/Footer";
-import Dashboard from "../features/dashboard/pages/Dashboard";
+
+// Authentication
+import authStore from "../features/auth/store/authStore";
 import ProtectedRoute from "./ProtectedRoute";
-import Contact from "../features/contact/pages/Contact";
+import GuestRoute from "./GuestRoute";
+import RoleRoute from "./RoleRoute";
+
+// Layouts
+import PublicLayout from "./layouts/PublicLayout";
+import DashboardLayout from "./layouts/DashboardLayout";
+import NotFound from "../shared/NotFound";
+
+// Public pages
 import Discover from "../features/discover/pages/Discover";
 import About from "../features/about/pages/About";
+import Contact from "../features/contact/pages/Contact";
+import Login from "../features/auth/pages/login";
 import JoinUs from "../features/auth/pages/JoinUs";
-import { useEffect } from "react";
-import authStore from "../features/auth/store/authStore";
+
+// Protected pages
+import Tasks from "../features/tasks/pages/Tasks";
 
 function App() {
   const checkAuth = authStore((state) => state.checkAuth);
@@ -16,28 +28,37 @@ function App() {
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+
   return (
-    <>
-      <Routes>
-        {/* Public routes */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/join-us" element={<JoinUs />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/discover" element={<Discover />} />
+    <Routes>
+      {/* Public routes */}
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Discover />} />
         <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
 
-        {/* Protected routes */}
+        {/* Guest-only routes */}
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/join-us" element={<JoinUs />} />
+        </Route>
+      </Route>
 
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          {/* admin routes */}
+      {/* Protected routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
+          {/* Admin and employee routes */}
+          <Route path="/tasks" element={<Tasks />} />
+
+          {/* Admin-only routes */}
           <Route element={<RoleRoute allowedRoles={["admin"]} />}>
-          {/* routes here */}
+            {/* Future admin pages */}
           </Route>
         </Route>
-      </Routes>
-      <Footer />
-    </>
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 
