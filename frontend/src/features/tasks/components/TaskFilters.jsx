@@ -1,6 +1,11 @@
 import { Search } from "lucide-react";
 
-const TaskFilters = ({ filters, onChange, employees = [] }) => {
+const TaskFilters = ({
+  filters,
+  onChange,
+  employees = [],
+  isAdmin = false,
+}) => {
   const inputClass =
     "rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-sky-400";
 
@@ -50,20 +55,22 @@ const TaskFilters = ({ filters, onChange, employees = [] }) => {
       </select>
 
       {/* Employee filter */}
-      <select
-        name="assigned_to"
-        value={filters.assigned_to}
-        onChange={onChange}
-        className={inputClass}
-      >
-        <option value="">All Assignees</option>
+      {isAdmin && (
+        <select
+          name="assigned_to"
+          value={filters.assigned_to}
+          onChange={onChange}
+          className={inputClass}
+        >
+          <option value="">All Assignees</option>
 
-        {employees.map((employee) => (
-          <option key={employee.id} value={employee.id}>
-            {employee.name}
-          </option>
-        ))}
-      </select>
+          {employees.map((employee) => (
+            <option key={employee.id} value={employee.id}>
+              {employee.name}
+            </option>
+          ))}
+        </select>
+      )}
     </div>
   );
 };

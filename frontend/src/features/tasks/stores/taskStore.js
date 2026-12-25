@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import taskServices from "../services/taskServices";
+import taskService from "../services/taskServices";
 
 let generation = 0;
 
@@ -22,7 +22,7 @@ const taskStore = create((set) => ({
     set({ loading: true, error: null });
 
     try {
-      const result = await taskServices.getTasks();
+      const result = await taskService.getTasks();
 
       if (currentGeneration !== generation) return;
 
@@ -47,7 +47,7 @@ const taskStore = create((set) => ({
     set({ optionsLoading: true, optionsError: null });
 
     try {
-      const result = await taskServices.getTaskOptions();
+      const result = await taskService.getTaskOptions();
 
       if (currentGeneration !== generation) return;
 

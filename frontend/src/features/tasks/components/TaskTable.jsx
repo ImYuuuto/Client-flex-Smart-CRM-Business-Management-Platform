@@ -1,6 +1,13 @@
 import { Pencil, Trash2, CheckCircle2 } from "lucide-react";
 
-const TaskTable = ({ tasks, onEdit, onDelete, onComplete }) => {
+const TaskTable = ({
+  tasks,
+  onEdit,
+  onDelete,
+  onComplete,
+  isAdmin = false,
+  optionsReady = false,
+}) => {
   const priorityColors = {
     low: "bg-slate-100 text-slate-600",
     medium: "bg-amber-100 text-amber-700",
@@ -91,21 +98,30 @@ const TaskTable = ({ tasks, onEdit, onDelete, onComplete }) => {
                   </button>
                 )}
 
-                <button
-                  onClick={() => onEdit(task)}
-                  title="Edit task"
-                  className="rounded-md p-2 text-sky-600 hover:bg-sky-50"
-                >
-                  <Pencil size={17} />
-                </button>
+                {isAdmin && (
+                  <>
+                    <button
+                      onClick={() => onEdit(task)}
+                      disabled={!optionsReady}
+                      title="Edit task"
+                      className="rounded-md p-2 text-sky-600 hover:bg-sky-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <Pencil size={17} />
+                    </button>
 
-                <button
-                  onClick={() => onDelete(task.id)}
-                  title="Delete task"
-                  className="rounded-md p-2 text-red-600 hover:bg-red-50"
-                >
-                  <Trash2 size={17} />
-                </button>
+                    <button
+                      onClick={() => onDelete(task.id)}
+                      title="Delete task"
+                      className="rounded-md p-2 text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 size={17} />
+                    </button>
+                  </>
+                )}
+
+                {!isAdmin && task.status === "completed" && (
+                  <span className="text-xs text-slate-400">—</span>
+                )}
               </div>
             </td>
           </tr>

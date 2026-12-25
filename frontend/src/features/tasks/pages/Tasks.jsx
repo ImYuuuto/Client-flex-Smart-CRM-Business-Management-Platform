@@ -17,9 +17,7 @@ const isOverdue = (task) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  const dueDate = new Date(
-    `${task.due_date.slice(0, 10)}T00:00:00`
-  );
+  const dueDate = new Date(`${task.due_date.slice(0, 10)}T00:00:00`);
 
   return dueDate < today;
 };
@@ -70,22 +68,15 @@ const Tasks = () => {
     }
   }, [isAdmin, getTaskOptions]);
 
-  const optionsReady =
-    !optionsLoading &&
-    !optionsError &&
-    employees.length > 0;
+  const optionsReady = !optionsLoading && !optionsError && employees.length > 0;
 
   // Statistics
   const stats = {
     total: tasks.length,
 
-    pending: tasks.filter(
-      (task) => task.status === "pending"
-    ).length,
+    pending: tasks.filter((task) => task.status === "pending").length,
 
-    completed: tasks.filter(
-      (task) => task.status === "completed"
-    ).length,
+    completed: tasks.filter((task) => task.status === "completed").length,
 
     overdue: tasks.filter(isOverdue).length,
   };
@@ -113,12 +104,7 @@ const Tasks = () => {
       !filters.assigned_to ||
       String(task.assigned_to) === String(filters.assigned_to);
 
-    return (
-      matchesSearch &&
-      matchesStatus &&
-      matchesPriority &&
-      matchesAssignee
-    );
+    return matchesSearch && matchesStatus && matchesPriority && matchesAssignee;
   });
 
   // Filter handler
@@ -175,7 +161,7 @@ const Tasks = () => {
     if (!isAdmin) return;
 
     const confirmed = window.confirm(
-      "Are you sure you want to delete this task?"
+      "Are you sure you want to delete this task?",
     );
 
     if (!confirmed) return;
@@ -183,10 +169,7 @@ const Tasks = () => {
     try {
       await deleteTask(id);
     } catch (error) {
-      alert(
-        error.response?.data?.message ||
-          "Failed to delete task"
-      );
+      alert(error.response?.data?.message || "Failed to delete task");
     }
   };
 
@@ -195,10 +178,7 @@ const Tasks = () => {
     try {
       await updateTaskStatus(id, "completed");
     } catch (error) {
-      alert(
-        error.response?.data?.message ||
-          "Failed to complete task"
-      );
+      alert(error.response?.data?.message || "Failed to complete task");
     }
   };
 
@@ -257,11 +237,11 @@ const Tasks = () => {
       {/* Statistics */}
       <TaskStats stats={stats} />
 
-      {/* Filters */}
       <TaskFilters
         filters={filters}
         onChange={handleFilterChange}
         employees={isAdmin ? employees : []}
+        isAdmin={isAdmin}
       />
 
       {/* Tasks table */}
@@ -273,10 +253,7 @@ const Tasks = () => {
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-600">
           <p>{error}</p>
 
-          <button
-            onClick={getTasks}
-            className="mt-2 font-medium underline"
-          >
+          <button onClick={getTasks} className="mt-2 font-medium underline">
             Try again
           </button>
         </div>
@@ -286,6 +263,8 @@ const Tasks = () => {
           onEdit={handleEdit}
           onDelete={handleDelete}
           onComplete={handleComplete}
+          isAdmin={isAdmin}
+          optionsReady={optionsReady}
         />
       )}
 
