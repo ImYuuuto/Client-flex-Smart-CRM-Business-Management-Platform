@@ -44,7 +44,7 @@ CREATE TABLE users (
     phone VARCHAR(30),
 
     is_active tinyint(1) NOT NULL DEFAULT '1',
-
+    token_version INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,

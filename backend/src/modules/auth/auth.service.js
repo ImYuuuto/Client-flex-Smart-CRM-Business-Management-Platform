@@ -112,6 +112,7 @@ export const loginUser = async ({ email, password }) => {
         u.password,
         u.role,
         u.is_active,
+        u.token_version,
         c.is_active AS company_active
      FROM users u
      INNER JOIN companies c ON u.company_id = c.id
@@ -139,6 +140,7 @@ export const loginUser = async ({ email, password }) => {
       id: user.id,
       company_id: user.company_id,
       role: user.role,
+      token_version: user.token_version,
     },
     process.env.JWT_SECRET,
     {
@@ -146,7 +148,13 @@ export const loginUser = async ({ email, password }) => {
     },
   );
 
-  const { password: _, is_active, company_active, ...safeUser } = user;
+  const {
+    password: _,
+    is_active,
+    company_active,
+    token_version,
+    ...safeUser
+  } = user;
 
   return {
     token,

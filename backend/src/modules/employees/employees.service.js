@@ -105,13 +105,20 @@ export const updateEmployee = async (id, data, user) => {
 export const updateEmployeeStatus = async (id, data, user) => {
   await getEmployeeById(id, user);
 
+  const isActive = data.is_active ? 1 : 0;
+
   await db.query(
     `UPDATE users
-         SET is_active = ?
-         WHERE id = ?
-         AND company_id = ?
-         AND role = 'employee'`,
-    [data.is_active ? 1 : 0, id, user.company_id],
+     SET token_version = token_version +
+         CASE
+           WHEN is_active = 1 AND ? = 0 THEN 1
+           ELSE 0
+         END,
+         is_active = ?
+     WHERE id = ?
+     AND company_id = ?
+     AND role = 'employee'`,
+    [isActive, isActive, id, user.company_id],
   );
 
   return await getEmployeeById(id, user);
@@ -123,12 +130,13 @@ export const resetEmployeePassword = async (id, data, user) => {
 
   const hashedPassword = await hashPassword(data.password);
 
-  await db.query(
+  await db.execute(
     `UPDATE users
-         SET password = ?
-         WHERE id = ?
-         AND company_id = ?
-         AND role = 'employee'`,
+   SET password = ?,
+       token_version = token_version + 1
+   WHERE id = ?
+   AND company_id = ?
+   AND role = 'employee'`,
     [hashedPassword, id, user.company_id],
   );
 };
