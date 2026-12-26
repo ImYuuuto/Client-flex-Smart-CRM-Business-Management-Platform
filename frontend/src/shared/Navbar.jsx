@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import authStore from "../features/auth/store/authStore";
+import Logo from "./Logo";
 
 const Navbar = () => {
   const user = authStore((state) => state.user);
@@ -14,9 +15,8 @@ const Navbar = () => {
   return (
     <nav className="border-b border-slate-800 bg-slate-950 text-white">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-6">
-        {/* Logo */}
-        <Link to="/" className="text-xl font-bold">
-          Client <span className="text-sky-400">Flex</span>
+        <Link to="/" className="flex items-center">
+          <Logo variant="dark" className="w-44" />
         </Link>
 
         {/* Navigation links */}
@@ -28,9 +28,7 @@ const Navbar = () => {
               end={link.path === "/"}
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-sky-400"
-                    : "text-slate-300 hover:text-white"
+                  isActive ? "text-sky-400" : "text-slate-300 hover:text-white"
                 }`
               }
             >

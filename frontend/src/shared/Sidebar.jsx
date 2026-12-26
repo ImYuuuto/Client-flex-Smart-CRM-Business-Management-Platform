@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { ClipboardList, LogOut, UserRound, Users } from "lucide-react";
+import Logo from "./Logo";
 
 const Sidebar = ({ user, onLogout }) => {
   const links = [
@@ -18,12 +19,8 @@ const Sidebar = ({ user, onLogout }) => {
   return (
     <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-slate-950 text-slate-200">
       {/* Logo */}
-      <div className="flex h-20 items-center gap-3 border-b border-slate-800 px-6">
-        <span className="h-10 w-10 shrink-0 rounded-full bg-sky-300" />
-
-        <span className="text-xl font-bold tracking-tight text-white">
-          Client Flex
-        </span>
+      <div className="flex items-center justify-center px-4 py-5 border-b border-slate-800">
+        <Logo variant="dark" className="w-48" />
       </div>
 
       {/* Navigation */}
