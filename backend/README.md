@@ -1,0 +1,178 @@
+# Client Flex — Backend
+
+## Overview
+
+The Client Flex backend is a RESTful API built with Node.js, Express.js, and a MySQL-compatible database.
+
+It handles authentication, authorization, business logic, data validation, and database operations.
+
+The backend follows a modular, layered architecture with centralized middleware, validation schemas, and error handling.
+
+Multi-tenant data access is implemented through company-scoped database queries and role-based permissions.
+
+## Technologies and Dependencies
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Node.js | — | JavaScript runtime |
+| Express.js | ^5.3.0 | REST API development |
+| mysql2 | ^3.27.0 | Database connection and SQL queries |
+| jsonwebtoken | ^9.0.3 | JWT generation and verification |
+| bcrypt | ^6.0.0 | Password hashing |
+| zod | ^4.6.7 | Schema-based validation |
+| cookie-parser | ^1.4.7 | HTTP cookie parsing |
+| cors | ^2.8.6 | Cross-origin request configuration |
+| dotenv | ^18.0.10 | Environment variable management |
+| nodemon | ^3.1.11 | Automatic server restart during development |
+
+The backend uses ECMAScript Modules (ESM) with `import` and `export`.
+
+## Available npm Scripts
+
+| Command | Description |
+|---------|-------------|
+| npm run dev | Start the development server with Nodemon |
+| npm start | Start the server using Node.js |
+
+## Folder Structure and Architecture
+
+```text
+backend/
+├── src/
+│   ├── config/          # Application configuration
+│   ├── database/
+│   │   └── databaseSchema.sql  # SQL database schema operations
+│   ├── middlewares/     # Authentication, authorization and errors
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── customers/
+│   │   ├── health/
+│   │   └── tasks/
+│   ├── utils/           # Shared utilities and custom errors
+│   ├── validation/      # Centralized Zod schemas
+│   └── server.js        # Application entry point
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+The backend combines modular and layered architecture.
+
+- **Routes:** Define API endpoints and applicable middleware.
+- **Controllers:** Process requests and return HTTP responses.
+- **Services:** Handle business logic and database queries.
+- **Middleware:** Handle authentication, authorization, and errors.
+- **Validation:** Define centralized request and JWT schemas.
+
+### Request Lifecycle
+
+```mermaid
+flowchart LR
+    A[Request] --> R[Routes]
+    R --> M[Middleware]
+    M --> C[Controller]
+    C --> S[Service]
+    S <--> D[(Database)]
+    C --> B[Response]
+```
+## Database Structure
+
+Client Flex uses a relational database hosted on TiDB Cloud,
+compatible with MySQL.
+
+The database schema is defined in `src/database/databaseSchema.sql`.
+
+| Table | Responsibility |
+|-------|----------------|
+| companies | Registered businesses |
+| users | Administrator and employee accounts |
+| customers | Customer information and assignments |
+| tasks | Task assignments, priorities, and deadlines |
+| deals | Sales opportunities |
+| notes | Customer notes |
+| activities | Business activity records |
+
+### Entity Relationships
+
+```mermaid
+erDiagram
+    COMPANIES ||--o{ USERS : contains
+    COMPANIES ||--o{ CUSTOMERS : owns
+    COMPANIES ||--o{ TASKS : owns
+    USERS o|--o{ CUSTOMERS : assigned
+    USERS ||--o{ TASKS : assigned
+    CUSTOMERS o|--o{ TASKS : related
+    CUSTOMERS ||--o{ DEALS : has
+    CUSTOMERS ||--o{ NOTES : has
+    CUSTOMERS ||--o{ ACTIVITIES : has
+```
+
+## API Endpoints
+
+Base URL: `http://localhost:5001/api`
+
+### Authentication and Health
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /health | Public |
+| POST | /auth/register | Public |
+| POST | /auth/login | Public |
+| POST | /auth/logout | Session |
+| GET | /auth/me | Authenticated |
+
+### Tasks
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /tasks | Admin, Employee |
+| GET | /tasks/options | Admin |
+| GET | /tasks/:id | Admin, Employee |
+| POST | /tasks | Admin |
+| PUT | /tasks/:id | Admin |
+| PATCH | /tasks/:id/status | Admin, Employee |
+| DELETE | /tasks/:id | Admin |
+
+### Customers
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /customers | Admin, Employee |
+| GET | /customers/options | Admin |
+| GET | /customers/:id | Admin, Employee |
+| POST | /customers | Admin, Employee |
+| PUT | /customers/:id | Admin, Employee |
+| DELETE | /customers/:id | Admin |
+
+
+## Installation and Configuration
+
+Install the backend dependencies from the project root:
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file containing the required configuration:
+
+- Server port.
+- Database host, port, name, and credentials.
+- JWT secret.
+- Allowed frontend origin.
+
+Initialize the database using `src/database/databaseSchema.sql`.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Verify server availability using:
+
+`GET http://localhost:5001/api/health`
+
+Never commit environment files or sensitive credentials.
+
+For general project information, refer to the [Root README](../README.md).
