@@ -47,7 +47,8 @@ backend/
 │   │   ├── auth/
 │   │   ├── customers/
 │   │   ├── health/
-│   │   └── tasks/
+│   │   |── tasks/
+|   |   ├── employees/
 │   ├── utils/           # Shared utilities and custom errors
 │   ├── validation/      # Centralized Zod schemas
 │   └── server.js        # Application entry point
@@ -144,6 +145,18 @@ Base URL: `http://localhost:5001/api`
 | PUT | /customers/:id | Admin, Employee |
 | DELETE | /customers/:id | Admin |
 
+### Employees
+
+All employee management endpoints require administrator permissions.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /employees | List company employees |
+| GET | /employees/:id | Retrieve employee details |
+| POST | /employees | Create an employee |
+| PUT | /employees/:id | Update employee information |
+| PATCH | /employees/:id/status | Activate or deactivate an employee |
+| PATCH | /employees/:id/password | Reset employee password |
 
 ## Installation and Configuration
 
