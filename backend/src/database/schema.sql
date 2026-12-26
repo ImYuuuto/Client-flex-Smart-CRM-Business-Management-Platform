@@ -43,7 +43,7 @@ CREATE TABLE users (
 
     phone VARCHAR(30),
 
-    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    is_active tinyint(1) NOT NULL DEFAULT '1',
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

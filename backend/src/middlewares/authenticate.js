@@ -1,23 +1,39 @@
 import { verifyToken } from "./jwtTokenValidation.js";
+import db from "../config/db.js";
+import AppError from "../utils/AppError.js";
 
-const authenticate = (req, res, next) => {
-  try {
-    const token = req.cookies.token;
+const authenticate = async (req, res, next) => {
+  const token = req.cookies?.token;
 
-    if (!token) {
-      throw new AppError("UNAUTHORIZED", 401);
-    }
-
-    const decoded = verifyToken(token);
-
-    req.user = decoded;
-
-    next();
-  } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
+  if (!token) {
+    throw new AppError("Unauthorized", 401);
   }
+
+  const decoded = verifyToken(token);
+
+  const [rows] = await db.query(
+    `SELECT u.id, u.company_id, u.role,
+            u.is_active,
+            c.is_active AS company_active
+     FROM users u
+     INNER JOIN companies c ON u.company_id = c.id
+     WHERE u.id = ? AND u.company_id = ?`,
+    [decoded.id, decoded.company_id]
+  );
+
+  const user = rows[0];
+
+  if (!user || !user.is_active || !user.company_active) {
+    throw new AppError("Account unavailable or inactive", 401);
+  }
+
+  req.user = {
+    id: user.id,
+    company_id: user.company_id,
+    role: user.role,
+  };
+
+  next();
 };
 
 export default authenticate;
