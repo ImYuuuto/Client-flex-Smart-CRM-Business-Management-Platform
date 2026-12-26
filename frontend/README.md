@@ -1,16 +1,185 @@
-# React + Vite
+# Client Flex — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Overview
 
-Currently, two official plugins are available:
+Client Flex is a Single Page Application (SPA) built with React, Vite,
+and Tailwind CSS. It provides administrators and employees with an
+interface for managing customers and tasks according to their permissions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The frontend follows a feature-based architecture with centralized API
+communication, reusable components, and global state management.
 
-## React Compiler
+## Technologies and Dependencies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| React | ^19.3.1 | Component-based UI development |
+| Vite | ^8.4.5 | Development and build tool |
+| Tailwind CSS | ^4.3.5 | Interface styling |
+| React Router DOM | ^7.18.8 | Routing and navigation |
+| Zustand | ^5.1.0 | Global state management |
+| Axios | ^1.22.0 | REST API communication |
+| Zod | ^4.6.7 | Input validation |
+| Lucide React | ^1.94.0 | Interface icons |
+| Oxlint | ^1.98.0 | Static code analysis |
 
-## Expanding the Oxlint configuration
+## Folder Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+frontend/
+├── public/             # Public static resources
+├── src/
+│   ├── api/            # Centralized API configuration
+│   ├── app/            # Routing and application layouts
+│   ├── assets/         # Images and branding resources
+│   ├── features/       # Business modules
+│   ├── shared/         # Reusable components and utilities
+│   ├── index.css       # Global styles
+│   └── main.jsx        # Application entry point
+├── .gitignore
+├── .oxlintrc.json
+├── frontendnotes.md
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
+```
+
+## Feature-Based Architecture
+
+The application is organized into independent business features:
+authentication, tasks, and customers.
+
+Each feature separates its interface, state management, and API logic.
+
+### Example: Tasks Module
+
+```text
+features/tasks/
+├── components/         # Feature-specific UI components
+│   ├── TaskFilters.jsx
+│   ├── TaskForm.jsx
+│   ├── TaskModal.jsx
+│   ├── TaskStats.jsx
+│   └── TaskTable.jsx
+├── pages/              # Feature coordination
+│   └── Tasks.jsx
+├── services/           # API requests
+│   └── taskService.js
+└── stores/             # Global state and actions
+    └── taskStore.js
+```
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    P[Feature Page]
+    C[UI Components]
+    S[Zustand Store]
+    V[Feature Service]
+    A[Axios Instance]
+    B[Backend REST API]
+
+    P <-->|Props and Callbacks| C
+    P <-->|State and Actions| S
+    S <--> V
+    V <--> A
+    A <-->|HTTP / JSON| B
+```
+
+## Available npm Scripts
+
+| Command | Description |
+|---------|-------------|
+| npm run dev | Start the development server |
+| npm run build | Generate the production build |
+| npm run lint | Analyze source code |
+| npm run preview | Preview the production build |
+
+## Components and Layouts
+
+The application separates shared components from feature-specific
+components to reduce duplication and maintain consistency.
+
+### Application Layouts
+
+| Layout | Responsibility |
+|--------|----------------|
+| PublicLayout | Public pages with Navbar and Footer |
+| DashboardLayout | Protected pages with Sidebar and Footer |
+
+Both layouts use React Router's `Outlet` to render nested pages.
+
+### Shared Components
+
+- `Navbar`: Public navigation and authentication links.
+- `Sidebar`: Dashboard navigation and logout.
+- `Footer`: Shared application footer.
+- `Logo`: Reusable branding component with light, dark, and icon variants.
+
+### Feature Components
+
+The Tasks and Customers modules use dedicated forms, tables,
+modals, filters, and statistical cards.
+
+Pages coordinate these components through props and callbacks,
+keeping presentation separate from state management and API logic.
+
+### Role-Based Rendering
+
+Interface actions and available filters are displayed according
+to the user's role and permissions.
+
+Frontend route guards improve navigation and user experience,
+while the backend remains responsible for enforcing authorization.
+
+## UI Design and Branding
+
+Client Flex uses Tailwind CSS and Lucide React to maintain
+a consistent visual identity across public and dashboard pages.
+
+### Color Palette
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Slate 950 | #020617 | Navigation and dark backgrounds |
+| Sky 300 | #7DD3FC | Highlights and active elements |
+| Sky 600 | #0284C7 | Primary actions |
+| White | #FFFFFF | Light backgrounds and contrast |
+| Slate 500 | #64748B | Secondary text |
+
+### Branding
+
+Branding assets are stored in `src/assets/branding/`.
+
+The reusable `Logo` component supports light, dark, and icon
+variants. The application also includes a custom favicon.
+
+## Installation and Configuration
+
+Navigate to the frontend directory and install dependencies:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file in the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:5001/api
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The application is accessible at `http://localhost:5173`.
+
+The backend must be running for authentication and API operations.
+
+For general project information, refer to the [Root README](../README.md).
