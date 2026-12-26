@@ -70,6 +70,13 @@ const authStore = create((set) => ({
       set({ loading: false });
     }
   },
+  clearAuth: () => {
+    set({
+      user: null,
+      loading: false,
+      checkingAuth: false,
+    });
+  },
 }));
 
 export default authStore;

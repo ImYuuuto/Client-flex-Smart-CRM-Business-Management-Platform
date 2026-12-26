@@ -22,6 +22,7 @@ import JoinUs from "../features/auth/pages/JoinUs";
 // Protected pages
 import Tasks from "../features/tasks/pages/Tasks";
 import Customers from "../features/customers/pages/Customers";
+import Employees from "../features/employees/pages/Employees";
 
 function App() {
   const checkAuth = authStore((state) => state.checkAuth);
@@ -54,7 +55,7 @@ function App() {
 
           {/* Admin-only routes */}
           <Route element={<RoleRoute allowedRoles={["admin"]} />}>
-            {/* Future admin pages */}
+            <Route path="/employees" element={<Employees />} />
           </Route>
         </Route>
       </Route>

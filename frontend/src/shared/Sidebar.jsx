@@ -1,5 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { ClipboardList, LogOut, UserRound, Users } from "lucide-react";
+import {
+  ClipboardList,
+  LogOut,
+  UserRound,
+  Users,
+  UsersRound,
+} from "lucide-react";
 import Logo from "./Logo";
 
 const Sidebar = ({ user, onLogout }) => {
@@ -8,13 +14,23 @@ const Sidebar = ({ user, onLogout }) => {
       label: "Tasks",
       path: "/tasks",
       icon: ClipboardList,
+      roles: ["admin", "employee"],
     },
     {
       label: "Customers",
       path: "/customers",
       icon: Users,
+      roles: ["admin", "employee"],
+    },
+    {
+      label: "Employees",
+      path: "/employees",
+      icon: UsersRound,
+      roles: ["admin"],
     },
   ];
+
+  const visibleLinks = links.filter((link) => link.roles.includes(user?.role));
 
   return (
     <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-slate-950 text-slate-200">
@@ -30,7 +46,7 @@ const Sidebar = ({ user, onLogout }) => {
         </p>
 
         <ul className="space-y-2">
-          {links.map(({ label, path, icon: Icon }) => (
+          {visibleLinks.map(({ label, path, icon: Icon }) => (
             <li key={path}>
               <NavLink
                 to={path}
