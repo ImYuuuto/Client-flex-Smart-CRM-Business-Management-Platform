@@ -158,6 +158,20 @@ All employee management endpoints require administrator permissions.
 | PATCH | /employees/:id/status | Activate or deactivate an employee |
 | PATCH | /employees/:id/password | Reset employee password |
 
+### Session Revocation
+
+Client Flex uses JWT token versioning to invalidate
+previously issued authentication tokens.
+
+- Each user has a `token_version` stored in the database.
+- JWTs contain the user's current token version.
+- Authentication middleware compares the JWT version
+  with the database version on every protected request.
+- Password resets and account deactivation increment
+  the token version.
+- Revoked tokens receive a 401 Unauthorized response.
+- Reactivating an account does not restore revoked tokens.
+
 ## Installation and Configuration
 
 Install the backend dependencies from the project root:
