@@ -254,6 +254,36 @@ previously issued authentication tokens.
 - Revoked tokens receive a 401 Unauthorized response.
 - Reactivating an account does not restore revoked tokens.
 
+### Dashboard & Analytics
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | `/api/dashboard?period=30d` | Admin, employee |
+
+Valid periods: `7d`, `30d` (default), `90d`, `all`. Zod rejects other
+values with HTTP 400. Authentication and role authorization are required.
+
+The dashboard service runs independently scoped SQL aggregates and bounded
+lists, returning company name and customer, task, deal, note and activity
+metrics. Administrators receive company-wide metrics and employee counts
+(excluding administrators). Employees see assigned customers, tasks and deals,
+and notes/activities for currently assigned customers. Employee statistics
+are omitted from employee responses.
+
+- Current totals, status/stage counts, open pipeline, completion rate, and
+  employee counts do not depend on the period.
+- Overdue tasks are pending with due dates before the current UTC date;
+  upcoming tasks are the next five pending tasks due today or later.
+- New customers use `created_at`; activity analytics use UTC `activity_date`.
+- Won deal value and win rate use `closed_at` and current won/lost stages.
+  Win rate = won / (won + lost); won value is not collected revenue.
+- Periods include the current UTC calendar day through the request time.
+  All-time metrics have no lower date bound; trends show the latest 24
+  calendar months, including the current month. Other periods use daily buckets.
+- Missing buckets/categories and empty aggregates return zero. The five
+  most recent activities are independent of the period.
+
+No database migration is required.
 ## Installation and Configuration
 
 Install the backend dependencies from the project root:

@@ -20,6 +20,7 @@ communication, reusable components, and global state management.
 | Zustand | ^5.1.0 | Global state management |
 | Axios | ^1.22.0 | REST API communication |
 | Zod | ^4.6.7 | Input validation |
+| Recharts | ^3.11.3 | Responsive analytics charts |
 | Lucide React | ^1.94.0 | Interface icons |
 | Oxlint | ^1.98.0 | Static code analysis |
 
@@ -49,7 +50,7 @@ frontend/
 ## Feature-Based Architecture
 
 The application is organized into independent business features:
-authentication, tasks, customers, employees, deals, notes, and activities.
+authentication, tasks, customers, employees, deals, notes, activities, and dashboard.
 
 Each feature separates its interface, state management, and API logic.
 
@@ -197,6 +198,18 @@ Branding assets are stored in `src/assets/branding/`.
 The reusable `Logo` component supports light, dark, and icon
 variants. The application also includes a custom favicon.
 
+### Dashboard & Analytics
+
+The protected `/dashboard` route is the default destination after login.
+It is lazy-loaded and displays current CRM totals, period-based analytics with Recharts, upcoming
+tasks, recent activities, and links to related modules. Employee statistics
+and the employee management shortcut are available only to administrators.
+
+The dashboard uses the existing Axios instance through `dashboardService`
+and `dashboardStore`. Period changes and refreshes fetch fresh data; request
+versions and session cleanup prevent outdated responses from restoring state.
+The period selector supports 7, 30, 90 days and all time. Charts use UTC
+calendar buckets; all-time trends show the latest 24 months.
 ## Installation and Configuration
 
 Navigate to the frontend directory and install dependencies:
