@@ -5,6 +5,7 @@ import {
   UserRound,
   Users,
   UsersRound,
+  BriefcaseBusiness,
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -14,6 +15,12 @@ const Sidebar = ({ user, onLogout }) => {
       label: "Tasks",
       path: "/tasks",
       icon: ClipboardList,
+      roles: ["admin", "employee"],
+    },
+    {
+      label: "Deals",
+      path: "/deals",
+      icon: BriefcaseBusiness,
       roles: ["admin", "employee"],
     },
     {

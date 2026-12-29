@@ -23,6 +23,7 @@ import JoinUs from "../features/auth/pages/JoinUs";
 import Tasks from "../features/tasks/pages/Tasks";
 import Customers from "../features/customers/pages/Customers";
 import Employees from "../features/employees/pages/Employees";
+import Deals from "../features/deals/pages/Deals";
 
 function App() {
   const checkAuth = authStore((state) => state.checkAuth);
@@ -52,7 +53,7 @@ function App() {
           {/* Admin and employee routes */}
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/customers" element={<Customers />} />
-
+          <Route path="/deals" element={<Deals />} />
           {/* Admin-only routes */}
           <Route element={<RoleRoute allowedRoles={["admin"]} />}>
             <Route path="/employees" element={<Employees />} />
