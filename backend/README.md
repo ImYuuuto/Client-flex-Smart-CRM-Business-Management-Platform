@@ -31,6 +31,7 @@ The backend uses ECMAScript Modules (ESM) with `import` and `export`.
 
 | Command | Description |
 |---------|-------------|
+| npm test | Run Notes tests with Node.js 24 (mocked dependencies) |
 | npm run dev | Start the development server with Nodemon |
 | npm start | Start the server using Node.js |
 
@@ -41,7 +42,7 @@ backend/
 ├── src/
 │   ├── config/          # Application configuration
 │   ├── database/
-│   │   └── databaseSchema.sql  # SQL database schema operations
+│   │   └── schema.sql  # SQL database schema operations
 │   ├── middlewares/     # Authentication, authorization and errors
 │   ├── modules/
 │   │   ├── auth/
@@ -81,7 +82,7 @@ flowchart LR
 Client Flex uses a relational database hosted on TiDB Cloud,
 compatible with MySQL.
 
-The database schema is defined in `src/database/databaseSchema.sql`.
+The database schema is defined in `src/database/schema.sql`.
 
 | Table | Responsibility |
 |-------|----------------|
@@ -170,6 +171,35 @@ All employee management endpoints require administrator permissions.
 | PATCH | /api/deals/:id/stage | Admin, Employee |
 | DELETE | /api/deals/:id | Admin |
 
+### Notes Management
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /notes | Admin, Employee |
+| GET | /notes/options | Admin, Employee |
+| GET | /notes/:id | Admin, Employee |
+| POST | /notes | Admin, Employee |
+| PUT | /notes/:id | Admin, Employee (own notes only) |
+| DELETE | /notes/:id | Admin, Employee (own notes only) |
+
+All endpoints require authentication and company isolation. Employees
+can read and create notes only for currently assigned customers, and
+edit or delete only notes they authored for those customers. Administrators
+can manage any company note. Inaccessible resources return 404; an employee
+attempting to modify another author's accessible note receives 403.
+
+Create accepts `title` (2–150 characters), `content` (1–5000 characters),
+and a positive integer `customer_id`. Update accepts only title and content.
+The service derives company and author from the session. Responses include
+customer and author names; list results are newest first. Options returns
+`{ customers }` scoped to the caller.
+
+The module follows the routes/controller/service pattern, uses Zod
+validation, and checks current assignment and authorship in SQL mutations.
+The committed schema includes title and composite customer/author indexes;
+verify the live database has these changes before using the endpoints.
+Customer deletion remains restricted while related notes exist.
+
 ### Session Revocation
 
 Client Flex uses JWT token versioning to invalidate
@@ -200,7 +230,7 @@ Create a `.env` file containing the required configuration:
 - JWT secret.
 - Allowed frontend origin.
 
-Initialize the database using `src/database/databaseSchema.sql`.
+Initialize the database using `src/database/schema.sql`.
 
 Start the development server:
 

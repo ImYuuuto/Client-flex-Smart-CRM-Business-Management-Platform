@@ -49,7 +49,7 @@ frontend/
 ## Feature-Based Architecture
 
 The application is organized into independent business features:
-authentication, tasks, and customers.
+authentication, tasks, customers, employees, deals, and notes.
 
 Each feature separates its interface, state management, and API logic.
 
@@ -93,6 +93,7 @@ flowchart TD
 
 | Command | Description |
 |---------|-------------|
+| npm test | Run Notes tests with Node.js 24 (mocked dependencies) |
 | npm run dev | Start the development server |
 | npm run build | Generate the production build |
 | npm run lint | Analyze source code |
@@ -134,6 +135,20 @@ to the user's role and permissions.
 
 Frontend route guards improve navigation and user experience,
 while the backend remains responsible for enforcing authorization.
+
+### Notes Management
+
+The protected `/notes` page is available to administrators and employees.
+It displays customer notes in a responsive card grid with text search,
+customer filtering, create/edit dialogs, and delete confirmation.
+
+Administrators can manage all company notes; employees see notes for
+assigned customers and can modify only their own. Customer and author
+are immutable after creation. Server permissions remain authoritative.
+
+The `features/notes/` module separates components, page, Axios service,
+Zustand store, and Zod validation. Successful mutations update local state;
+session cleanup resets the store and ignores stale responses.
 
 ## UI Design and Branding
 
