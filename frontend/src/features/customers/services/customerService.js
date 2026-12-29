@@ -6,6 +6,11 @@ const customerService = {
     return response.data;
   },
 
+  getCustomerDetails: async (id) => {
+    const response = await api.get(`/customers/${encodeURIComponent(id)}/details`);
+    return response.data;
+  },
+
   getCustomerById: async (id) => {
     const response = await api.get(`/customers/${id}`);
     return response.data;

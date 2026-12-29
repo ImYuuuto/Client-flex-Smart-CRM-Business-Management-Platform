@@ -22,6 +22,7 @@ import JoinUs from "../features/auth/pages/JoinUs";
 // Protected pages
 import Tasks from "../features/tasks/pages/Tasks";
 import Customers from "../features/customers/pages/Customers";
+import CustomerDetails from "../features/customers/pages/CustomerDetails";
 import Employees from "../features/employees/pages/Employees";
 import Deals from "../features/deals/pages/Deals";
 import Notes from "../features/notes/pages/Notes";
@@ -55,6 +56,7 @@ function App() {
           {/* Admin and employee routes */}
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/customers" element={<Customers />} />
+          <Route path="/customers/:id" element={<CustomerDetails />} />
           <Route path="/deals" element={<Deals />} />
           <Route path="/notes" element={<Notes />} />
           <Route path="/activities" element={<Activities />} />

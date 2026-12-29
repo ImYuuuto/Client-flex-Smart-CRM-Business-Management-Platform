@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import CustomerStats from "../components/CustomerStats";
 import CustomerFilters from "../components/CustomerFilters";
@@ -10,6 +11,7 @@ import customerStore from "../stores/customerStore";
 import authStore from "../../auth/store/authStore";
 
 const Customers = () => {
+  const navigate = useNavigate();
   const user = authStore((state) => state.user);
   const isAdmin = user?.role === "admin";
 
@@ -122,8 +124,7 @@ const Customers = () => {
 
   // View customer
   const handleView = (customer) => {
-    // Customer details page will be implemented later
-    console.log(customer);
+    navigate(`/customers/${customer.id}`);
   };
 
   // Create or update customer

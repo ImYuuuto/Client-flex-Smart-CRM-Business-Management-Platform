@@ -1,5 +1,6 @@
 import authStore from "../features/auth/store/authStore";
 import customerStore from "../features/customers/stores/customerStore";
+import customerDetailsStore from "../features/customers/stores/customerDetailsStore";
 import dealStore from "../features/deals/stores/dealStore";
 import noteStore from "../features/notes/stores/noteStore";
 import activityStore from "../features/activities/stores/activityStore";
@@ -9,6 +10,7 @@ import taskStore from "../features/tasks/stores/taskStore";
 const clearSession = () => {
   taskStore.getState().clearTasks();
   customerStore.getState().clearCustomers();
+  customerDetailsStore.getState().clearDetails();
   employeeStore.getState().clearEmployees();
   authStore.getState().clearAuth();
   dealStore.getState().clearDeals();
