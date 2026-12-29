@@ -158,6 +158,18 @@ All employee management endpoints require administrator permissions.
 | PATCH | /employees/:id/status | Activate or deactivate an employee |
 | PATCH | /employees/:id/password | Reset employee password |
 
+### Deals Management
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /api/deals | Admin, Employee |
+| GET | /api/deals/options | Admin, Employee |
+| GET | /api/deals/:id | Admin, Employee |
+| POST | /api/deals | Admin, Employee |
+| PUT | /api/deals/:id | Admin, Employee |
+| PATCH | /api/deals/:id/stage | Admin, Employee |
+| DELETE | /api/deals/:id | Admin |
+
 ### Session Revocation
 
 Client Flex uses JWT token versioning to invalidate
