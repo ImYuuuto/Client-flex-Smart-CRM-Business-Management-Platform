@@ -284,6 +284,37 @@ are omitted from employee responses.
   most recent activities are independent of the period.
 
 No database migration is required.
+
+### Contact Form
+
+`POST /api/contact` is public. It validates `name`, `email`, optional
+`company` and `message` with Zod, and submits a plain-text email using
+the Resend REST API through Node.js fetch. The visitor is the Reply-To;
+the sender and recipient are configured on the backend. Messages are not
+stored in the database.
+
+The fixed-window limit is 5 attempts per IP and 100 total attempts per
+15 minutes per server process. Excess requests return 429 with Retry-After.
+The limiter resets on restart; configure trusted proxies carefully before
+deployment. Validation errors return 400, missing email configuration 503,
+and provider/network failures 502.
+
+Add these values to the backend `.env` (see `.env.example`):
+
+```env
+RESEND_API_KEY=re_your_api_key
+CONTACT_FROM_EMAIL="Client Flex <onboarding@resend.dev>"
+CONTACT_TO_EMAIL=your-account-email@example.com
+```
+
+Replace the recipient with your own Resend account email for development.
+For custom senders, verify a domain you control in Resend and use an
+address on that domain. See [Resend setup](https://resend.com/docs/dashboard/domains/introduction)
+and [API key permissions](https://resend.com/docs/dashboard/api-keys/permissions).
+Use a sending-access key and never expose it in the frontend.
+
+Run `npm test` from `backend/` to test the contact endpoint with mocked Resend responses; no email credentials or database connection are needed.
+
 ## Installation and Configuration
 
 Install the backend dependencies from the project root:

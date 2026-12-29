@@ -210,6 +210,15 @@ and `dashboardStore`. Period changes and refreshes fetch fresh data; request
 versions and session cleanup prevent outdated responses from restoring state.
 The period selector supports 7, 30, 90 days and all time. Charts use UTC
 calendar buckets; all-time trends show the latest 24 months.
+
+### Contact Form
+
+The public `/contact` page uses local React state, Zod validation and the
+existing Axios instance to submit messages to `POST /api/contact`. It
+displays validation and request feedback, disables submission while sending
+and clears fields only after acceptance by the backend. No additional
+frontend environment variables or Zustand store are required.
+
 ## Installation and Configuration
 
 Navigate to the frontend directory and install dependencies:
