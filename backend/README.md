@@ -230,6 +230,16 @@ and, for admins, active users plus historical authors. Customer deletion
 is restricted when activities exist. Apply the agreed migration to an
 existing database before use; the schema file contains the target structure.
 
+### Customer Details
+
+`GET /customers/:id/details` (Admin, Employee) returns the customer,
+authorized tasks, deals, notes and activities, and counts for each collection.
+The service validates customer access before and after independently querying
+the four collections. Admins see all company records; employees see their
+assigned customers, assigned tasks/deals and all notes/activities for those
+customers. Existing CRUD endpoints and permissions remain unchanged.
+Invalid IDs return 400; inaccessible customers return 404.
+
 ### Session Revocation
 
 Client Flex uses JWT token versioning to invalidate

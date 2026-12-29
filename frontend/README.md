@@ -162,6 +162,19 @@ customers. The create/edit form uses separate Zod validation and converts
 local date/time to UTC for the API. Customer and author are immutable.
 The Zustand store synchronizes mutations and clears data on session cleanup.
 
+### Customer Details
+
+The protected `/customers/:id` route is opened from the Customers table.
+It includes customer information, authorized record counts, and Tasks,
+Deals, Notes and Activities tabs. Existing tables, cards, timelines,
+forms and modals are reused; related record forms lock the customer.
+
+`customerDetailsStore` loads the aggregate endpoint and refreshes after
+mutations. Each tab uses the existing feature store and API service;
+assignment options come from the customer store. Existing stores update
+their records, and the details store guards against stale navigation/session
+responses. Existing API permissions apply in all tabs.
+
 ## UI Design and Branding
 
 Client Flex uses Tailwind CSS and Lucide React to maintain
