@@ -40,7 +40,7 @@ const LoginForm = () => {
 
     try {
       await login(validation.data);
-      navigate("/tasks", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       setErrors({
         general: error.response?.data?.message || "Login failed",

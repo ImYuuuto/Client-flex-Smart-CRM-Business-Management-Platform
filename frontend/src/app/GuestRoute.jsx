@@ -14,7 +14,7 @@ const GuestRoute = () => {
   }
 
   if (user) {
-    return <Navigate to="/tasks" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;

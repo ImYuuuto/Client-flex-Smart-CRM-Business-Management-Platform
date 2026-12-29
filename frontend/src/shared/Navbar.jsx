@@ -42,7 +42,7 @@ const Navbar = () => {
           {!checkingAuth &&
             (user ? (
               <Link
-                to="/tasks"
+                to="/dashboard"
                 className="rounded-lg bg-sky-400 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-300"
               >
                 Dashboard

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 
 // Authentication
@@ -28,6 +28,8 @@ import Deals from "../features/deals/pages/Deals";
 import Notes from "../features/notes/pages/Notes";
 import Activities from "../features/activities/pages/Activities";
 
+const Dashboard = lazy(() => import("../features/dashboard/pages/Dashboard"));
+
 function App() {
   const checkAuth = authStore((state) => state.checkAuth);
 
@@ -54,6 +56,11 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           {/* Admin and employee routes */}
+          <Route path="/dashboard" element={
+            <Suspense fallback={<p role="status" className="text-sm text-slate-500">Loading dashboard...</p>}>
+              <Dashboard />
+            </Suspense>
+          } />
           <Route path="/tasks" element={<Tasks />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customers/:id" element={<CustomerDetails />} />

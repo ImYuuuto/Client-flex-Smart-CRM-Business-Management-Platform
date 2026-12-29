@@ -111,7 +111,7 @@ const Discover = () => {
           {!checkingAuth && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                to={user ? "/tasks" : "/join-us"}
+                to={user ? "/dashboard" : "/join-us"}
                 className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-6 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
               >
                 {user ? "Go to Dashboard" : "Get Started"}
@@ -307,7 +307,7 @@ const Discover = () => {
 
           {!checkingAuth && (
             <Link
-              to={user ? "/tasks" : "/join-us"}
+              to={user ? "/dashboard" : "/join-us"}
               className="mt-8 inline-flex items-center gap-2 rounded-lg bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
             >
               {user ? "Open Your Workspace" : "Create Your Workspace"}

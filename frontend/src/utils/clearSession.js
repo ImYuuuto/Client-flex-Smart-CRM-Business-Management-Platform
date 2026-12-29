@@ -1,3 +1,4 @@
+import dashboardStore from "../features/dashboard/stores/dashboardStore";
 import authStore from "../features/auth/store/authStore";
 import customerStore from "../features/customers/stores/customerStore";
 import customerDetailsStore from "../features/customers/stores/customerDetailsStore";
@@ -8,6 +9,7 @@ import employeeStore from "../features/employees/stores/employeeStore";
 import taskStore from "../features/tasks/stores/taskStore";
 
 const clearSession = () => {
+  dashboardStore.getState().clearDashboard();
   taskStore.getState().clearTasks();
   customerStore.getState().clearCustomers();
   customerDetailsStore.getState().clearDetails();

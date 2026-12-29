@@ -17,7 +17,7 @@ const NotFound = () => {
 
       {!checkingAuth && (
         <Link
-          to={user ? "/tasks" : "/"}
+          to={user ? "/dashboard" : "/"}
           className="mt-8 rounded-lg bg-slate-950 px-6 py-3 font-medium text-white transition-colors hover:bg-slate-800"
         >
           {user ? "Back to Dashboard" : "Back to Home"}
