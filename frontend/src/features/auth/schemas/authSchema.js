@@ -3,7 +3,10 @@ import { z } from "zod";
 export const loginSchema = z.object({
   email: z
     .string({ error: "Email is required" })
-    .email("Invalid email address"),
+    .trim()
+    .toLowerCase()
+    .email("Invalid email address")
+    .max(150),
 
   password: z
     .string({ error: "Password is required" })
@@ -16,6 +19,7 @@ export const loginSchema = z.object({
 });
 
 export const registerSchema = z.object({
+  acknowledgedEducationalUse: z.literal(true, { error: "Please acknowledge the educational use notice." }),
   company: z.object({
     name: z
       .string()
@@ -32,7 +36,7 @@ export const registerSchema = z.object({
 
     phone: z.string().trim().max(30).optional(),
 
-    address: z.string().trim().optional(),
+    address: z.string().trim().max(500).optional(),
 
     city: z.string().trim().max(100).optional(),
   }),

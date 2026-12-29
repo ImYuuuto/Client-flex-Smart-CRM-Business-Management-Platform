@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const registerSchema = z.object({
+  acknowledgedEducationalUse: z.literal(true, { error: "Please acknowledge the educational use notice." }),
   company: z.object({
     name: z
       .string({ error: "Company name is required" })
@@ -17,7 +18,7 @@ export const registerSchema = z.object({
 
     phone: z.string().trim().max(30).optional(),
 
-    address: z.string().trim().optional(),
+    address: z.string().trim().max(500).optional(),
 
     city: z.string().trim().max(100).optional(),
   }),

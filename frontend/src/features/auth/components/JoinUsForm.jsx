@@ -12,6 +12,7 @@ const JoinUsForm = () => {
   const [errors, setErrors] = useState({});
 
   const [formData, setFormData] = useState({
+    acknowledgedEducationalUse: false,
     company: {
       name: "",
       email: "",
@@ -288,6 +289,25 @@ const JoinUsForm = () => {
               </p>
             )}
           </div>
+        </section>
+
+        <section className="space-y-3 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm text-slate-700">
+          <p>Client Flex is an academic project intended for educational and demonstration purposes only. It is not intended for commercial or production use. Please use fictional data and do not submit confidential, personal or sensitive business information. Data may be modified or deleted without notice.</p>
+          <p><Link to="/privacy" className="font-medium text-sky-700 underline">Privacy Policy</Link></p>
+          <label className="flex items-start gap-3 font-medium">
+            <input
+              type="checkbox"
+              required
+              checked={formData.acknowledgedEducationalUse}
+              onChange={(event) => {
+                setFormData((previous) => ({ ...previous, acknowledgedEducationalUse: event.target.checked }));
+                setErrors((previous) => ({ ...previous, acknowledgedEducationalUse: undefined }));
+              }}
+              className="mt-1 accent-sky-600"
+            />
+            I understand that Client Flex is an educational demonstration and agree to use fictional data only.
+          </label>
+          {errors.acknowledgedEducationalUse && <p className={errorClass}>{errors.acknowledgedEducationalUse}</p>}
         </section>
 
         {errors.general && (

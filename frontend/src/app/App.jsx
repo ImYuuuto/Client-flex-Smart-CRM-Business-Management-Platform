@@ -16,7 +16,8 @@ import NotFound from "../shared/NotFound";
 import Discover from "../features/discover/pages/Discover";
 import About from "../features/about/pages/About";
 import Contact from "../features/contact/pages/Contact";
-import Login from "../features/auth/pages/login";
+import Privacy from "../features/privacy/pages/Privacy";
+import Login from "../features/auth/pages/Login";
 import JoinUs from "../features/auth/pages/JoinUs";
 
 // Protected pages
@@ -44,6 +45,7 @@ function App() {
         <Route path="/" element={<Discover />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
 
         {/* Guest-only routes */}
         <Route element={<GuestRoute />}>
