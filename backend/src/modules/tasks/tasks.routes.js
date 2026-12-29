@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import * as taskController from "./tasks.controller.js";
 
@@ -13,7 +14,7 @@ router.get("/options", authorize("admin"), taskController.getTaskOptions);
 router.get("/:id", authorize("admin", "employee"), taskController.getTaskById);
 
 // Create task
-router.post("/", authorize("admin"), taskController.createTask);
+router.post("/", authorize("admin"), limitCreation("tasks", taskController.createTask));
 
 // Update task
 router.put("/:id", authorize("admin"), taskController.updateTask);

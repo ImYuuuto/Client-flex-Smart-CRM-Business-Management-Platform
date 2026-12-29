@@ -6,5 +6,5 @@ export const jwtSchema = z.object({
   role: z.enum(["admin", "employee"]),
   token_version: z.number().int().nonnegative(),
   iat: z.number().optional(),
-  exp: z.number().optional(),
+  exp: z.number().int().positive(),
 });

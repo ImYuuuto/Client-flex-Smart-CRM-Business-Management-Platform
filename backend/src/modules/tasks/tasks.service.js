@@ -6,7 +6,9 @@ export const getTasks = async (user, customerId = null) => {
     SELECT
       t.*,
       u.name AS assigned_name,
-      CONCAT(c.first_name, ' ', c.last_name) AS customer_name
+      ${user.role === "employee"
+        ? "CASE WHEN c.assigned_to = t.assigned_to THEN CONCAT(c.first_name, ' ', c.last_name) END"
+        : "CONCAT(c.first_name, ' ', c.last_name)"} AS customer_name
     FROM tasks t
     INNER JOIN users u
       ON t.assigned_to = u.id
@@ -46,7 +48,9 @@ export const getTaskById = async (id, user) => {
     SELECT
       t.*,
       u.name AS assigned_name,
-      CONCAT(c.first_name, ' ', c.last_name) AS customer_name
+      ${user.role === "employee"
+        ? "CASE WHEN c.assigned_to = t.assigned_to THEN CONCAT(c.first_name, ' ', c.last_name) END"
+        : "CONCAT(c.first_name, ' ', c.last_name)"} AS customer_name
     FROM tasks t
     INNER JOIN users u
       ON t.assigned_to = u.id

@@ -10,6 +10,7 @@ export const createTaskSchema = z.object({
   description: z
     .string()
     .trim()
+    .max(5000)
     .nullable()
     .optional(),
 

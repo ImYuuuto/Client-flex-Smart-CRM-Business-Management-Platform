@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import * as dealsController from "./deals.controller.js";
 
@@ -15,7 +16,7 @@ router.get("/options", dealsController.getDealOptions);
 
 router.get("/:id", dealsController.getDealById);
 
-router.post("/", dealsController.createDeal);
+router.post("/", limitCreation("deals", dealsController.createDeal));
 
 router.put("/:id", dealsController.updateDeal);
 

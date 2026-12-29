@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import * as activitiesController from "./activities.controller.js";
 import authenticate from "../../middlewares/authenticate.js";
@@ -13,7 +14,7 @@ router.use(authorize("admin", "employee"));
 router.get("/", activitiesController.getActivities);
 router.get("/options", activitiesController.getActivityOptions);
 router.get("/:id", activitiesController.getActivityById);
-router.post("/", validate(createActivitySchema), activitiesController.createActivity);
+router.post("/", validate(createActivitySchema), limitCreation("activities", activitiesController.createActivity));
 router.put("/:id", validate(updateActivitySchema), activitiesController.updateActivity);
 router.delete("/:id", activitiesController.deleteActivity);
 

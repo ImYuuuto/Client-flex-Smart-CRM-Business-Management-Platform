@@ -1,4 +1,6 @@
 import db from "../../config/db.js";
+import env from "../../config/env.js";
+import { isDemoCompany } from "../../middlewares/protectDemo.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import AppError from "../../utils/AppError.js";
@@ -28,6 +30,7 @@ const findUserById = async (id) => {
 export const registerUser = async (data) => {
   const { company, admin } = data;
 
+  const hashedPassword = await bcrypt.hash(admin.password, env.BCRYPT_SALT_ROUNDS);
   const connection = await db.getConnection();
 
   try {
@@ -42,11 +45,6 @@ export const registerUser = async (data) => {
     if (users.length > 0) {
       throw new AppError("EMAIL_ALREADY_EXISTS", 409);
     }
-    // hash the pass
-    const hashedPassword = await bcrypt.hash(
-      admin.password,
-      Number(process.env.BCRYPT_SALT_ROUNDS),
-    );
 
     // inset company
 
@@ -142,9 +140,10 @@ export const loginUser = async ({ email, password }) => {
       role: user.role,
       token_version: user.token_version,
     },
-    process.env.JWT_SECRET,
+    env.JWT_SECRET,
     {
-      expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+      algorithm: "HS256",
+      expiresIn: env.JWT_EXPIRES_IN,
     },
   );
 
@@ -158,7 +157,7 @@ export const loginUser = async ({ email, password }) => {
 
   return {
     token,
-    user: safeUser,
+    user: { ...safeUser, is_demo: isDemoCompany(safeUser.company_id) },
   };
 };
 
@@ -179,5 +178,5 @@ export const getCurrentUser = async (id) => {
 
   const { is_active, company_active, ...safeUser } = user;
 
-  return safeUser;
+  return { ...safeUser, is_demo: isDemoCompany(safeUser.company_id) };
 };

@@ -1,4 +1,5 @@
 import db from "../../config/db.js";
+import env from "../../config/env.js";
 import AppError from "../../utils/AppError.js";
 import bcrypt from "bcrypt";
 
@@ -13,7 +14,7 @@ const hashPassword = async (password) => {
     throw new AppError("Password exceeds 72 bytes", 400);
   }
 
-  return bcrypt.hash(password, Number(process.env.BCRYPT_SALT_ROUNDS));
+  return bcrypt.hash(password, env.BCRYPT_SALT_ROUNDS);
 };
 
 // DUPLICATION EMAIL HANDLER==========================================================================

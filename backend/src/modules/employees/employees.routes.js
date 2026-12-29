@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import authenticate from "../../middlewares/authenticate.js";
 import authorize from "../../middlewares/authorize.js";
@@ -12,7 +13,7 @@ router.get("/", employeeController.getEmployees);
 
 router.get("/:id", employeeController.getEmployeeById);
 
-router.post("/", employeeController.createEmployee);
+router.post("/", limitCreation("users", employeeController.createEmployee));
 
 router.put("/:id", employeeController.updateEmployee);
 

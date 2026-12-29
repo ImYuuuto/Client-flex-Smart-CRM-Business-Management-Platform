@@ -1,6 +1,7 @@
 import { verifyToken } from "./jwtTokenValidation.js";
 import db from "../config/db.js";
 import AppError from "../utils/AppError.js";
+import protectDemo from "./protectDemo.js";
 
 const authenticate = async (req, res, next) => {
   const token = req.cookies?.token;
@@ -40,7 +41,7 @@ const authenticate = async (req, res, next) => {
     role: user.role,
   };
 
-  next();
+  protectDemo(req, res, next);
 };
 
 export default authenticate;

@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import * as notesController from "./notes.controller.js";
 import authenticate from "../../middlewares/authenticate.js";
@@ -16,7 +17,7 @@ router.use(authorize("admin", "employee"));
 router.get("/", notesController.getNotes);
 router.get("/options", notesController.getNoteOptions);
 router.get("/:id", notesController.getNoteById);
-router.post("/", validate(createNoteSchema), notesController.createNote);
+router.post("/", validate(createNoteSchema), limitCreation("notes", notesController.createNote));
 router.put("/:id", validate(updateNoteSchema), notesController.updateNote);
 router.delete("/:id", notesController.deleteNote);
 

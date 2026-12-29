@@ -4,12 +4,22 @@ import { validate } from "../../middlewares/validate.js";
 import { loginSchema } from "../../validation/loginSchema.js";
 import { registerSchema } from "../../validation/registerSchema.js";
 import authenticate from "../../middlewares/authenticate.js";
+import { rateLimit } from "../../middlewares/rateLimit.js";
 
 const router = express.Router();
 
+const limitRegister = rateLimit({ windowMs: 60 * 60 * 1000, perKey: 3, totalLimit: 30 });
+const limitLogin = rateLimit({ windowMs: 15 * 60 * 1000, perKey: 10, totalLimit: 300 });
+const limitAccount = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  perKey: 30,
+  totalLimit: 300,
+  key: (req) => req.body.email,
+});
+
 // Public routes
-router.post("/register", validate(registerSchema), register);
-router.post("/login", validate(loginSchema), login);
+router.post("/register", limitRegister, validate(registerSchema), register);
+router.post("/login", limitLogin, validate(loginSchema), limitAccount, login);
 router.post("/logout", logout);
 
 // Private routes

@@ -1,7 +1,7 @@
 import db from "../../config/db.js";
 import AppError from "../../utils/AppError.js";
 
-const dealFields = `
+const dealFields = (user) => `
   d.id,
   d.company_id,
   d.customer_id,
@@ -14,7 +14,9 @@ const dealFields = `
   d.closed_at,
   d.created_at,
   d.updated_at,
-  CONCAT(c.first_name, ' ', c.last_name) AS customer_name,
+  ${user.role === "employee"
+    ? "CASE WHEN c.assigned_to = d.assigned_to THEN CONCAT(c.first_name, ' ', c.last_name) END"
+    : "CONCAT(c.first_name, ' ', c.last_name)"} AS customer_name,
   u.name AS assigned_name
 `;
 
@@ -32,7 +34,7 @@ const dealJoins = `
 
 export const getDeals = async (user, customerId = null) => {
   let query = `
-    SELECT ${dealFields}
+    SELECT ${dealFields(user)}
     ${dealJoins}
     WHERE d.company_id = ?
   `;
@@ -63,7 +65,7 @@ export const getDeals = async (user, customerId = null) => {
 // GET DEAL BY ID
 export const getDealById = async (id, user) => {
   let query = `
-    SELECT ${dealFields}
+    SELECT ${dealFields(user)}
     ${dealJoins}
     WHERE d.id = ?
     AND d.company_id = ?

@@ -1,4 +1,12 @@
 import { getCurrentUser, loginUser, registerUser } from "./auth.service.js";
+import env from "../../config/env.js";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+};
 
 export const register = async (req, res, next) => {
   try {
@@ -17,9 +25,7 @@ export const register = async (req, res, next) => {
 export const login = async (req, res, next) => {
   try {
     const { token, user } = await loginUser(req.body);
-    res.cookie("token", token, {
-      httpOnly: true,
-    });
+    res.cookie("token", token, cookieOptions);
 
     res.status(200).json({
       success: true,
@@ -48,9 +54,7 @@ export const getMe = async (req, res, next) => {
 // LOGOUT
 
 export const logout = (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-  });
+  res.clearCookie("token", cookieOptions);
 
   return res.status(200).json({
     success: true,

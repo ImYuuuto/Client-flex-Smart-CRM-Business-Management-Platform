@@ -1,3 +1,4 @@
+import { limitCreation } from "../../middlewares/limitCreation.js";
 import { Router } from "express";
 import * as customerController from "./customers.controller.js";
 import authenticate from "../../middlewares/authenticate.js";
@@ -36,7 +37,7 @@ router.get(
 router.post(
   "/",
   authorize("admin", "employee"),
-  customerController.createCustomer,
+  limitCreation("customers", customerController.createCustomer),
 );
 
 router.put(
