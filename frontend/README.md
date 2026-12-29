@@ -245,3 +245,18 @@ The application is accessible at `http://localhost:5173`.
 The backend must be running for authentication and API operations.
 
 For general project information, refer to the [Root README](../README.md).
+
+## Production (Vercel Hobby)
+
+Use Node.js 24.x, root directory `frontend`, install command `npm ci`,
+build command `npm run build`, output directory `dist`, and
+`VITE_API_URL=/api`. Replace the placeholder Render hostname in `vercel.json`
+with the actual backend hostname before deployment. The API rewrite precedes
+the SPA fallback, keeping authentication requests same-origin; verify login,
+cookie persistence and direct route refresh after deployment.
+
+The auth store distinguishes expired sessions from temporary backend failures
+and offers retry while Render wakes up. Shared demo accounts are read-only.
+Registration requires the educational acknowledgment, and the shared footer
+links to the public `/privacy` page. Local configuration is documented in
+`.env.example`. No backend secrets belong in Vite variables.

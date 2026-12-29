@@ -293,7 +293,7 @@ the Resend REST API through Node.js fetch. The visitor is the Reply-To;
 the sender and recipient are configured on the backend. Messages are not
 stored in the database.
 
-The fixed-window limit is 5 attempts per IP and 100 total attempts per
+The fixed-window limit is 5 attempts per IP and 20 total attempts per
 15 minutes per server process. Excess requests return 429 with Retry-After.
 The limiter resets on restart; configure trusted proxies carefully before
 deployment. Validation errors return 400, missing email configuration 503,
@@ -313,7 +313,7 @@ address on that domain. See [Resend setup](https://resend.com/docs/dashboard/dom
 and [API key permissions](https://resend.com/docs/dashboard/api-keys/permissions).
 Use a sending-access key and never expose it in the frontend.
 
-Run `npm test` from `backend/` to test the contact endpoint with mocked Resend responses; no email credentials or database connection are needed.
+Test the contact form with your permitted Resend recipient. A successful API response means Resend accepted the request, not that delivery is confirmed.
 
 ## Installation and Configuration
 
@@ -331,7 +331,7 @@ Create a `.env` file containing the required configuration:
 - JWT secret.
 - Allowed frontend origin.
 
-Initialize the database using `src/database/schema.sql`.
+For a new database, initialize it using `src/database/schema.sql`. For an existing TiDB instance, use its current schema; do not rerun the creation script.
 
 Start the development server:
 
@@ -346,3 +346,46 @@ Verify server availability using:
 Never commit environment files or sensitive credentials.
 
 For general project information, refer to the [Root README](../README.md).
+
+## Production (Render Free)
+
+Use Node.js 24.x, root directory `backend`, build command `npm ci --omit=dev`,
+start command `npm start`, and health check `/api/health`. Render supplies `PORT`;
+the server binds to `0.0.0.0`. Configure the variables in `.env.example` in
+Render, using `NODE_ENV=production`, the exact HTTPS Vercel origin in
+`CLIENT_URL`, and a randomly generated JWT secret of at least 32 bytes.
+TLS uses Node's trusted CAs and verifies the TiDB hostname. The bounded pool
+keeps at most two idle connections, expires idle connections after 60 seconds,
+and returns a sanitized 503 on temporary connectivity failures. Writes are
+never automatically retried.
+
+Production requires a configured Resend sender, recipient, API key and
+`DEMO_COMPANY_ID`. The latter is the existing fictional demo company's numeric
+ID, not a user ID. Do not publish demo credentials until the ID is verified.
+There is no tracked seed script: prepare a separate fictional company and
+administrator/employee records through the existing application before enabling
+read-only demo protection. Demo users cannot mutate any authenticated resource.
+Public registration requires `acknowledgedEducationalUse: true` and normal
+company administrators retain their existing permissions.
+
+Login is limited to 10 requests/IP and 30/account per 15 minutes (300 global);
+registration to 3/IP and 30 global per hour; contact to 5/IP and 20 global per
+15 minutes. The limits are in-memory, reset on restart, and assume a single
+instance. `TRUST_PROXY_HOPS` defaults to 0: only change it after verifying
+the precise Render/Vercel proxy chain and that spoofed forwarded addresses
+cannot bypass limits. With 0, clients may share one proxy-IP bucket.
+Production mutations require the configured Origin header; local non-browser
+requests may omit it. Cookies are HttpOnly, SameSite=Lax and Secure in production.
+
+Per-company creation limits: 10 employees (including inactive employees),
+100 customers, 200 tasks, 200 deals, 500 notes and 500 activities. Concurrent
+creation of the same resource in one company is serialized by rejecting the
+second in-flight creation with 429. These are single-process protections.
+
+Account and data deletion requests arrive through the contact form. Verify
+ownership before manually deleting a company and dependent records in a
+transaction; never delete another tenant's records. No automatic retention
+period is promised. Dashboard and task overdue comparisons use UTC dates.
+
+Do not commit secrets, and confirm TiDB access, provider quotas, Resend
+delivery and proxy/cookie behavior on the deployed service before public use.
