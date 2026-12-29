@@ -112,7 +112,7 @@ CREATE TABLE deals (
     assigned_to INT NOT NULL,
 
     title VARCHAR(150) NOT NULL,
-    description TEXT,
+    description TEXT DEFAULT NULL,
 
     value DECIMAL(12,2) NOT NULL DEFAULT 0,
 
@@ -123,9 +123,10 @@ CREATE TABLE deals (
         'negotiation',
         'won',
         'lost'
-    ) DEFAULT 'new_lead',
+    ) NOT NULL DEFAULT 'new_lead',
 
-    expected_close_date DATE,
+    expected_close_date DATE DEFAULT NULL,
+    closed_at TIMESTAMP NULL DEFAULT NULL,
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -140,8 +141,12 @@ CREATE TABLE deals (
     FOREIGN KEY (assigned_to)
         REFERENCES users(id),
 
+    CONSTRAINT chk_deals_value CHECK (value >= 0),
+
     INDEX idx_deals_company (company_id),
-    INDEX idx_deals_stage (company_id, stage)
+    INDEX idx_deals_stage (company_id, stage),
+    INDEX idx_deals_company_assigned (company_id, assigned_to),
+    INDEX idx_deals_company_closed (company_id, closed_at)
 );
 
 -- =====================================
