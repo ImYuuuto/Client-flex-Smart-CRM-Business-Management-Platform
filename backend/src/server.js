@@ -12,6 +12,7 @@ import dealsRoutes from "./modules/deals/deals.routes.js";
 import notesRoutes from "./modules/notes/notes.routes.js";
 import activitiesRoutes from "./modules/activities/activities.routes.js";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
+import contactRoutes from "./modules/contact/contact.routes.js";
 
 dotenv.config();
 const PORT = process.env.PORT || 5001;
@@ -36,6 +37,7 @@ app.use("/api/deals", dealsRoutes);
 app.use("/api/notes", notesRoutes);
 app.use("/api/activities", activitiesRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/contact", contactRoutes);
 
 app.use(errorHandler);
 
