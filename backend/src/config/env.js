@@ -33,6 +33,7 @@ const schema = z
       }, "Invalid JWT expiration"),
     BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(10).max(14),
     CLIENT_URL: z.url().refine((value) => {
+      if (!URL.canParse(value)) return false;
       const url = new URL(value);
       return ["http:", "https:"].includes(url.protocol) && url.origin === value;
     }, "Expected an origin without a trailing slash"),
