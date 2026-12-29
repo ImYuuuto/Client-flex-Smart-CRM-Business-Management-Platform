@@ -3,9 +3,6 @@ import authStore from "../../features/auth/store/authStore";
 
 import Footer from "../../shared/Footer";
 import Sidebar from "../../shared/Sidebar";
-import taskStore from "../../features/tasks/stores/taskStore";
-import customerStore from "../../features/customers/stores/customerStore";
-import employeeStore from "../../features/employees/stores/employeeStore";
 
 const DashboardLayout = () => {
   const user = authStore((state) => state.user);
@@ -16,10 +13,9 @@ const DashboardLayout = () => {
     try {
       await logout();
 
-      taskStore.getState().clearTasks();
-      customerStore.getState().clearCustomers();
-      employeeStore.getState().clearEmployees();
-      
+      const { default: clearSession } = await import("../../utils/clearSession");
+      clearSession();
+
       navigate("/login", { replace: true });
     } catch (error) {
       console.error("Logout failed:", error);

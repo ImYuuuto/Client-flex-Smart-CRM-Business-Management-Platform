@@ -26,7 +26,7 @@ const authenticate = async (req, res, next) => {
 
   const user = rows[0];
 
-  if (decoded.token_version !== user.token_version) {
+  if (user && decoded.token_version !== user.token_version) {
     throw new AppError("Session expired. Please log in again.", 401);
   }
   
