@@ -1,8 +1,10 @@
 import express from "express";
-import dotenv from "dotenv";
+import env from "./config/env.js";
+import pool from "./config/db.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import verifyOrigin from "./middlewares/verifyOrigin.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import healthRoutes from "./modules/health/health.routes.js";
 import taskRoutes from "./modules/tasks/tasks.routes.js";
@@ -14,17 +16,30 @@ import activitiesRoutes from "./modules/activities/activities.routes.js";
 import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
 import contactRoutes from "./modules/contact/contact.routes.js";
 
-dotenv.config();
-const PORT = process.env.PORT || 5001;
+const PORT = env.PORT;
 const app = express();
+
+app.disable("x-powered-by");
+if (env.TRUST_PROXY_HOPS > 0) app.set("trust proxy", env.TRUST_PROXY_HOPS);
+
+app.use("/api", (req, res, next) => {
+  res.set({
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+  });
+  next();
+});
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: env.CLIENT_URL,
     credentials: true,
   }),
 );
 
+app.use("/api", verifyOrigin);
 app.use(express.json());
 app.use(cookieParser());
 
@@ -41,6 +56,22 @@ app.use("/api/contact", contactRoutes);
 
 app.use(errorHandler);
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running at ${PORT}`);
 });
+
+const shutdown = () => {
+  const timeout = setTimeout(() => process.exit(1), 10000);
+  timeout.unref();
+  server.close(async () => {
+    try {
+      await pool.end();
+      clearTimeout(timeout);
+    } catch {
+      process.exitCode = 1;
+    }
+  });
+};
+
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);

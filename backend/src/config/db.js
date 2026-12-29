@@ -1,30 +1,25 @@
-import mysql from 'mysql2/promise';
-import fs from 'fs';
-import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const caPath = path.resolve(__dirname, '../../certs/isrgrootx1.pem');
+import mysql from "mysql2/promise";
+import env from "./env.js";
 
 const pool = mysql.createPool({
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-
-    ssl: {
-        ca: fs.readFileSync(caPath)
-    },
-
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
+  host: env.DB_HOST,
+  port: env.DB_PORT,
+  user: env.DB_USER,
+  password: env.DB_PASSWORD,
+  database: env.DB_NAME,
+  ssl: {
+    minVersion: "TLSv1.2",
+    rejectUnauthorized: true,
+    verifyIdentity: true,
+  },
+  waitForConnections: true,
+  connectionLimit: 5,
+  maxIdle: 2,
+  idleTimeout: 60000,
+  queueLimit: 50,
+  connectTimeout: 10000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0,
 });
 
 export default pool;
