@@ -83,23 +83,23 @@ const Contact = () => {
                 Email
               </h3>
               <p className="mt-2 text-sm text-slate-600">
-                hello@clientflexcrm.com
+                yasser@clientflexcrm.com
               </p>
             </div>
             <div className="bg-white border border-stone-200 rounded-lg p-6">
               <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wide">
                 Phone
               </h3>
-              <p className="mt-2 text-sm text-slate-600">+1 (555) 014-2200</p>
+              <p className="mt-2 text-sm text-slate-600">+212 6 XX XX XX XX</p>
             </div>
             <div className="bg-white border border-stone-200 rounded-lg p-6">
               <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wide">
                 Office
               </h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                240 Market Street, Suite 1200
+                Hay Matar, El Jadida
                 <br />
-                San Francisco, CA 94105
+                20000, Morocco
               </p>
             </div>
           </aside>
