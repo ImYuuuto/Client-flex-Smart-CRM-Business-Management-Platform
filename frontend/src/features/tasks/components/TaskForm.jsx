@@ -168,7 +168,7 @@ const TaskForm = ({
 
             {customers.map((customer) => (
               <option key={customer.id} value={customer.id}>
-                {customer.name}
+                {customer.name}{customer.company ? ` - ${customer.company}` : ""}
               </option>
             ))}
           </select>

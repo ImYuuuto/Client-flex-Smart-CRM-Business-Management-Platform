@@ -242,7 +242,7 @@ export const getTaskOptions = async (user) => {
   );
 
   const [customers] = await db.query(
-    `SELECT id, CONCAT(first_name, ' ', last_name) AS name
+    `SELECT id, CONCAT(first_name, ' ', last_name) AS name, company
      FROM customers
      WHERE company_id = ?
      ORDER BY name ASC`,
