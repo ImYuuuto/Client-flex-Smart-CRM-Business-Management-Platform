@@ -1,3 +1,4 @@
+import authStore from "../../auth/store/authStore";
 import { Pencil, Trash2 } from "lucide-react";
 import { DEAL_STAGES } from "../constants/dealStages";
 
@@ -10,6 +11,7 @@ export default function DealTable({
   submitting = false,
   optionsReady = true,
 }) {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table className="w-full whitespace-nowrap text-left text-sm">
@@ -42,7 +44,7 @@ export default function DealTable({
                 </td>
 
                 <td className="px-5 py-4 text-slate-600">
-                  {deal.customer_name}
+                  {deal.customer_name || "Restricted customer"}
                 </td>
 
                 <td className="px-5 py-4 font-semibold text-slate-900">
@@ -53,7 +55,7 @@ export default function DealTable({
                   <select
                     aria-label={`Stage for ${deal.title}`}
                     value={deal.stage}
-                    disabled={submitting}
+                    disabled={readOnly || submitting}
                     onChange={(e) => onStageChange(deal.id, e.target.value)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium outline-none disabled:opacity-50 ${stage?.color || ""}`}
                   >
@@ -79,7 +81,7 @@ export default function DealTable({
                       type="button"
                       title="Edit deal"
                       aria-label="Edit deal"
-                      disabled={submitting || !optionsReady}
+                      disabled={readOnly || submitting || !optionsReady}
                       onClick={() => onEdit(deal)}
                       className="rounded-lg p-2 text-sky-600 hover:bg-sky-50 disabled:opacity-50"
                     >
@@ -91,7 +93,7 @@ export default function DealTable({
                         type="button"
                         title="Delete deal"
                         aria-label="Delete deal"
-                        disabled={submitting}
+                        disabled={readOnly || submitting}
                         onClick={() => onDelete(deal)}
                         className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-50"
                       >

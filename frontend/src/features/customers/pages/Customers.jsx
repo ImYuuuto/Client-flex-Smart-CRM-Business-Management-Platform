@@ -11,6 +11,7 @@ import customerStore from "../stores/customerStore";
 import authStore from "../../auth/store/authStore";
 
 const Customers = () => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const navigate = useNavigate();
   const user = authStore((state) => state.user);
   const isAdmin = user?.role === "admin";
@@ -169,7 +170,7 @@ const Customers = () => {
 
         <button
           onClick={handleCreate}
-          disabled={!optionsReady}
+          disabled={readOnly || !optionsReady}
           className="flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Plus size={18} />

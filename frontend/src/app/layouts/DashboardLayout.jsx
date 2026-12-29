@@ -1,4 +1,5 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import authStore from "../../features/auth/store/authStore";
 
 import Footer from "../../shared/Footer";
@@ -8,8 +9,10 @@ const DashboardLayout = () => {
   const user = authStore((state) => state.user);
   const logout = authStore((state) => state.logout);
   const navigate = useNavigate();
+  const [logoutError, setLogoutError] = useState("");
 
   const handleLogout = async () => {
+    setLogoutError("");
     try {
       await logout();
 
@@ -17,8 +20,8 @@ const DashboardLayout = () => {
       clearSession();
 
       navigate("/login", { replace: true });
-    } catch (error) {
-      console.error("Logout failed:", error);
+    } catch {
+      setLogoutError("Unable to log out right now. Please retry.");
     }
   };
 
@@ -28,6 +31,16 @@ const DashboardLayout = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <main className="flex-1 p-3 sm:p-6 lg:p-8">
+          {logoutError && (
+            <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              {logoutError} <button type="button" onClick={handleLogout} className="font-semibold underline">Retry</button>
+            </p>
+          )}
+          {user?.is_demo && (
+            <div className="mb-5 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
+              This shared demo is read-only. <Link to="/contact" className="font-semibold underline">Contact the project owner</Link> if you need help, or log out and register your own fictional company to make changes.
+            </div>
+          )}
           <Outlet />
         </main>
 

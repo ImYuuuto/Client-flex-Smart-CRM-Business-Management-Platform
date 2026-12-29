@@ -1,7 +1,9 @@
+import authStore from "../../auth/store/authStore";
 import { Building2, Clock, Pencil, Trash2, User } from "lucide-react";
 import { ACTIVITY_TYPES } from "../constants/activityTypes";
 
 export default function ActivityCard({ activity, canModify, submitting, onEdit, onDelete }) {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const type = ACTIVITY_TYPES.find((item) => item.value === activity.type) ?? ACTIVITY_TYPES[3];
   const Icon = type.icon;
 
@@ -15,7 +17,7 @@ export default function ActivityCard({ activity, canModify, submitting, onEdit, 
           <span className={`inline-flex rounded-md px-2 py-1 text-xs font-medium ${type.color}`}>{type.singular}</span>
           <h3 className="mt-2 wrap-break-word font-semibold text-slate-900">{activity.title}</h3>
         </div>
-        {canModify && (
+        {!readOnly && canModify && (
           <div className="flex shrink-0 gap-1">
             <button type="button" title="Edit activity" aria-label={`Edit ${activity.title}`} disabled={submitting}
               onClick={() => onEdit(activity)} className="rounded-md p-2 text-sky-600 hover:bg-sky-50 disabled:opacity-50"><Pencil size={16} /></button>

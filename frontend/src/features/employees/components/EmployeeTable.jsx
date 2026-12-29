@@ -1,3 +1,4 @@
+import authStore from "../../auth/store/authStore";
 import { Pencil, KeyRound, UserCheck, UserX } from "lucide-react";
 
 const EmployeeTable = ({
@@ -7,6 +8,7 @@ const EmployeeTable = ({
   onResetPassword,
   submitting = false,
 }) => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   return (
     <div
       className="overflow-x-auto rounded-xl border
@@ -69,7 +71,7 @@ const EmployeeTable = ({
                         type="button"
                         title="Edit employee"
                         aria-label="Edit employee"
-                        disabled={submitting}
+                        disabled={readOnly || submitting}
                         onClick={() => onEdit(employee)}
                         className="rounded-lg p-2 text-sky-600
                           hover:bg-sky-100 disabled:opacity-50"
@@ -81,7 +83,7 @@ const EmployeeTable = ({
                         type="button"
                         title="Reset password"
                         aria-label="Reset password"
-                        disabled={submitting}
+                        disabled={readOnly || submitting}
                         onClick={() => onResetPassword(employee)}
                         className="rounded-lg p-2 text-slate-600
                           hover:bg-slate-100 disabled:opacity-50"
@@ -93,7 +95,7 @@ const EmployeeTable = ({
                         type="button"
                         title={isActive ? "Deactivate" : "Activate"}
                         aria-label={isActive ? "Deactivate" : "Activate"}
-                        disabled={submitting}
+                        disabled={readOnly || submitting}
                         onClick={() => onToggleStatus(employee)}
                         className={`rounded-lg p-2
                           disabled:opacity-50 ${

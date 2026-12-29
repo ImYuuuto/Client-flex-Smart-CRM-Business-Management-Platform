@@ -1,11 +1,13 @@
+import authStore from "../../auth/store/authStore";
 import { Building2, CalendarDays, Pencil, Trash2, User } from "lucide-react";
 
 export default function NoteCard({ note, canModify, submitting, onEdit, onDelete }) {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   return (
     <article className="min-w-0 flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <h2 className="min-w-0 wrap-break-word font-semibold text-slate-900">{note.title}</h2>
-        {canModify && (
+        {!readOnly && canModify && (
           <div className="flex shrink-0 gap-1">
             <button type="button" aria-label={`Edit ${note.title}`} title="Edit note"
               disabled={submitting} onClick={() => onEdit(note)}

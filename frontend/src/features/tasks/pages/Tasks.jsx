@@ -14,15 +14,11 @@ const isOverdue = (task) => {
     return false;
   }
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const dueDate = new Date(`${task.due_date.slice(0, 10)}T00:00:00`);
-
-  return dueDate < today;
+  return task.due_date.slice(0, 10) < new Date().toISOString().slice(0, 10);
 };
 
 const Tasks = () => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   // Authentication
   const user = authStore((state) => state.user);
   const isAdmin = user?.role === "admin";
@@ -201,7 +197,7 @@ const Tasks = () => {
         {isAdmin && (
           <button
             onClick={handleCreate}
-            disabled={!optionsReady}
+            disabled={readOnly || !optionsReady}
             className="inline-flex items-center gap-2 rounded-lg bg-sky-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus size={18} />

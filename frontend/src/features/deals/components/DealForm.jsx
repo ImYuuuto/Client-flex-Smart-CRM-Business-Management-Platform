@@ -125,7 +125,7 @@ export default function DealForm({
 
             {customerMissing && (
               <option value={deal.customer_id} disabled>
-                {deal.customer_name} (Existing customer)
+                {deal.customer_name || "Restricted customer"} (Existing customer)
               </option>
             )}
 

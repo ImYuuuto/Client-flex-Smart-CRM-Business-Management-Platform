@@ -13,6 +13,7 @@ import {
 } from "../utils/activityList";
 
 export default function Activities() {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const user = authStore((state) => state.user);
   const isAdmin = user?.role === "admin";
   const {
@@ -122,7 +123,7 @@ export default function Activities() {
         <button
           type="button"
           onClick={handleCreate}
-          disabled={!canCreate || submitting || loading || Boolean(error)}
+          disabled={readOnly || !canCreate || submitting || loading || Boolean(error)}
           className="flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-sky-700 disabled:opacity-50"
         >
           <Plus size={18} /> Log Activity

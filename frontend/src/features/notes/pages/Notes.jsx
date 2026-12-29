@@ -10,6 +10,7 @@ import { filterNotes } from "../utils/filterNotes";
 const initialFilters = { search: "", customer_id: "" };
 
 export default function Notes() {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const user = authStore((state) => state.user);
   const {
     notes, customers, loading, submitting, optionsLoading, error, optionsError,
@@ -73,7 +74,7 @@ export default function Notes() {
           <h1 className="text-2xl font-bold text-slate-900">Notes</h1>
           <p className="mt-1 text-sm text-slate-500">Keep track of customer conversations and important information.</p>
         </div>
-        <button type="button" onClick={handleCreate} disabled={!canCreate || submitting || loading || Boolean(error)}
+        <button type="button" onClick={handleCreate} disabled={readOnly || !canCreate || submitting || loading || Boolean(error)}
           className="flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-sky-700 disabled:opacity-50">
           <Plus size={18} /> New Note
         </button>

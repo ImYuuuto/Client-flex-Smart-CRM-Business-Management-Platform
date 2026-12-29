@@ -1,3 +1,4 @@
+import authStore from "../../../auth/store/authStore";
 import { useState } from "react";
 import { ArrowLeft, Pencil } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -13,6 +14,7 @@ const statusStyles = {
 };
 
 export default function CustomerHeader({ customer, employees, isAdmin, optionsReady, busy }) {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const updateCustomer = customerStore((state) => state.updateCustomer);
   const { runMutation, clearMutationError } = customerDetailsStore();
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +47,7 @@ export default function CustomerHeader({ customer, employees, isAdmin, optionsRe
             </div>
           </div>
         </div>
-        <button type="button" onClick={handleEdit} disabled={busy || !optionsReady}
+        <button type="button" onClick={handleEdit} disabled={readOnly || busy || !optionsReady}
           className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-sky-700 disabled:opacity-50">
           <Pencil size={16} /> Edit Customer
         </button>

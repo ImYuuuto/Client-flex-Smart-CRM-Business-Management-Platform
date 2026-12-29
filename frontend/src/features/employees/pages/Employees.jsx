@@ -1,3 +1,4 @@
+import authStore from "../../auth/store/authStore";
 import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
 
@@ -10,6 +11,7 @@ import ResetPasswordModal from "../components/ResetPasswordModal";
 import employeeStore from "../stores/employeeStore";
 
 const Employees = () => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const {
     employees,
     loading,
@@ -142,7 +144,7 @@ const Employees = () => {
 
         <button
           onClick={handleCreate}
-          disabled={submitting}
+          disabled={readOnly || submitting}
           className="flex items-center gap-2 rounded-lg
             bg-sky-600 px-4 py-2.5 font-medium text-white
             hover:bg-sky-700 disabled:opacity-50"

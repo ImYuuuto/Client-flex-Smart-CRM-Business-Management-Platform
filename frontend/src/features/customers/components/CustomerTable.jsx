@@ -1,3 +1,4 @@
+import authStore from "../../auth/store/authStore";
 import { Eye, Pencil, Trash2, Users } from "lucide-react";
 
 const CustomerTable = ({
@@ -8,6 +9,7 @@ const CustomerTable = ({
   isAdmin = false,
   optionsReady = true,
 }) => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const statusStyles = {
     lead: "bg-sky-100 text-sky-700",
     prospect: "bg-amber-100 text-amber-700",
@@ -108,7 +110,7 @@ const CustomerTable = ({
                   <button
                     type="button"
                     onClick={() => onEdit(customer)}
-                    disabled={!optionsReady}
+                    disabled={readOnly || !optionsReady}
                     className="p-2 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-sky-600 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Edit customer"
                     aria-label="Edit customer"
@@ -116,10 +118,10 @@ const CustomerTable = ({
                     <Pencil size={17} />
                   </button>
                   {isAdmin && (
-                    <button
+                    <button disabled={readOnly}
                       type="button"
                       onClick={() => onDelete(customer.id)}
-                      className="p-2 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
+                      className="p-2 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
                       title="Delete customer"
                       aria-label="Delete customer"
                     >

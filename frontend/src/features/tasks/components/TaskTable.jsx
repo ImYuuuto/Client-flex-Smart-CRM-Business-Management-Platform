@@ -1,3 +1,4 @@
+import authStore from "../../auth/store/authStore";
 import { Pencil, Trash2, CheckCircle2 } from "lucide-react";
 
 const TaskTable = ({
@@ -9,6 +10,7 @@ const TaskTable = ({
   optionsReady = false,
   submitting = false,
 }) => {
+  const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const priorityColors = {
     low: "bg-slate-100 text-slate-600",
     medium: "bg-amber-100 text-amber-700",
@@ -56,7 +58,7 @@ const TaskTable = ({
             <td className="px-5 py-4">
               <p className="font-semibold text-slate-900">{task.title}</p>
               <p className="mt-1 text-xs text-slate-500">
-                {task.customer_name || "No customer"}
+                {task.customer_name || (task.customer_id ? "Restricted customer" : "No customer")}
               </p>
             </td>
 
@@ -92,9 +94,9 @@ const TaskTable = ({
                 {task.status === "pending" && (
                   <button
                     onClick={() => onComplete(task.id)}
-                    disabled={submitting}
+                    disabled={readOnly || submitting}
                     title="Complete task"
-                    className="rounded-md p-2 text-green-600 hover:bg-green-50"
+                    className="rounded-md p-2 text-green-600 hover:bg-green-50 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <CheckCircle2 size={17} />
                   </button>
@@ -104,7 +106,7 @@ const TaskTable = ({
                   <>
                     <button
                       onClick={() => onEdit(task)}
-                      disabled={!optionsReady || submitting}
+                      disabled={readOnly || !optionsReady || submitting}
                       title="Edit task"
                       className="rounded-md p-2 text-sky-600 hover:bg-sky-50 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
@@ -113,9 +115,9 @@ const TaskTable = ({
 
                     <button
                       onClick={() => onDelete(task.id)}
-                      disabled={submitting}
+                      disabled={readOnly || submitting}
                       title="Delete task"
-                      className="rounded-md p-2 text-red-600 hover:bg-red-50"
+                      className="rounded-md p-2 text-red-600 hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Trash2 size={17} />
                     </button>

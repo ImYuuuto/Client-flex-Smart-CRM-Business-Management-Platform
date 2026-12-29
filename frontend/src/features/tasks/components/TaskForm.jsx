@@ -115,6 +115,7 @@ const TaskForm = ({
           <textarea
             id="description"
             name="description"
+            maxLength={5000}
             rows={4}
             placeholder="Describe the task..."
             value={formData.description}
