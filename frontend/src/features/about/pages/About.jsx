@@ -1,92 +1,82 @@
-import Navbar from "../../../shared/Navbar";
+import { Link } from "react-router-dom";
+import { ArrowRight, Building2 } from "lucide-react";
+import authStore from "../../auth/store/authStore";
+import AboutPrinciples from "../components/AboutPrinciples";
+import AboutRoles from "../components/AboutRoles";
 
 const About = () => {
+  const user = authStore((state) => state.user);
+  const checkingAuth = authStore((state) => state.checkingAuth);
+
   return (
-    <>
-
-      <main className="bg-stone-50">
-        <div className="max-w-6xl mx-auto px-6 pt-16 pb-10">
-          <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            About Us
-          </p>
-          <h1 className="mt-3 text-4xl font-bold text-slate-900 tracking-tight max-w-2xl">
-            Built for businesses that want clarity on every customer.
+    <div className="bg-stone-50">
+      {/* Introduction and mission */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:py-20">
+        <div>
+          <p className="text-sm font-semibold text-sky-700">About Client Flex</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            Built around your customers. Designed for your team.
           </h1>
-          <p className="mt-4 text-slate-600 max-w-2xl">
-            Client Flex CRM was founded on a simple idea: managing customer
-            relationships shouldn't require five different tools. We bring your
-            database, pipeline, tasks, and analytics together so your team can
-            focus on what matters — growing the business.
+          <p className="mt-5 max-w-xl leading-relaxed text-slate-600">
+            Client Flex is a CRM for small businesses that need a simpler way to
+            manage customer relationships, sales opportunities and daily work.
+            It brings everything into one dedicated workspace, so your team
+            can stay organized without relying on scattered tools.
           </p>
         </div>
 
-        {/* Content */}
-        <div className="max-w-6xl mx-auto px-6 pb-20 space-y-8">
-          {/* Mission */}
-          <section className="bg-white border border-stone-200 rounded-lg p-8">
-            <h2 className="text-xl font-semibold text-slate-900">
-              Our mission
-            </h2>
-            <p className="mt-3 text-slate-600 leading-relaxed max-w-3xl">
-              We believe every business — regardless of size — deserves a clear
-              view of its customers and its revenue. Client Flex CRM is designed
-              to be flexible enough for unique sales processes, simple enough to
-              adopt in a day, and powerful enough to scale with your team.
-            </p>
-          </section>
-
-          {/* Values */}
-          <section className="grid gap-6 md:grid-cols-3">
-            <div className="bg-white border border-stone-200 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-slate-900">
-                Clarity first
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Every dashboard, list, and report is designed to surface the
-                numbers that actually matter to your business.
-              </p>
-            </div>
-            <div className="bg-white border border-stone-200 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-slate-900">
-                Built to flex
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                Custom fields, flexible pipelines, and adaptable workflows mean
-                the platform fits your process — not the other way around.
-              </p>
-            </div>
-            <div className="bg-white border border-stone-200 rounded-lg p-6">
-              <h3 className="text-lg font-semibold text-slate-900">
-                Customer obsessed
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                We ship improvements based on real feedback from the teams who
-                rely on Client Flex CRM every day.
-              </p>
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="bg-slate-950 rounded-lg p-8 md:p-10 text-white">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Ready to see Client Flex CRM in action?
-            </h2>
-            <p className="mt-2 text-slate-300 max-w-xl">
-              Explore the platform or reach out — we'd love to show you how it
-              fits your team.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button className="rounded-md bg-white px-5 py-2.5 text-sm font-medium text-slate-900 hover:bg-stone-200 transition">
-                Discover features
-              </button>
-              <button className="rounded-md border border-slate-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-slate-900 transition">
-                Contact us
-              </button>
-            </div>
-          </section>
+        <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+          <span className="inline-flex rounded-lg bg-sky-100 p-3 text-sky-700">
+            <Building2 size={26} />
+          </span>
+          <h2 className="mt-5 text-xl font-semibold text-slate-900">Our mission</h2>
+          <p className="mt-3 leading-relaxed text-slate-600">
+            Help small teams build stronger customer relationships by making
+            their information accessible, their responsibilities clear and
+            their business performance easier to understand.
+          </p>
         </div>
-      </main>
-    </>
+      </section>
+
+      <div className="mx-auto max-w-6xl space-y-12 px-6 pb-16">
+        <AboutPrinciples />
+        <AboutRoles />
+
+        {/* Call to action */}
+        <section className="rounded-xl bg-slate-950 p-6 text-white sm:p-10">
+          <h2 className="text-2xl font-semibold tracking-tight">
+            Bring your team into one workspace.
+          </h2>
+          <p className="mt-3 max-w-xl leading-relaxed text-slate-300">
+            Explore Client Flex, create a workspace for your business or learn
+            how it can fit your team's daily operations.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {!checkingAuth && (
+              <Link
+                to={user ? "/dashboard" : "/join-us"}
+                className="inline-flex items-center gap-2 rounded-lg bg-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+              >
+                {user ? "Go to Dashboard" : "Get Started"}
+                <ArrowRight size={17} />
+              </Link>
+            )}
+            <Link
+              to="/"
+              className="rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+            >
+              Discover features
+            </Link>
+            <Link
+              to="/contact"
+              className="rounded-lg px-5 py-2.5 text-sm font-medium text-sky-300 transition hover:bg-slate-800"
+            >
+              Contact us
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 };
 
