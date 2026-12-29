@@ -32,6 +32,7 @@ const ContactForm = () => {
     setSubmitting(true);
     try {
       const response = await contactService.sendMessage(result.data);
+      if (!response?.success) throw new Error("Server temporarily unavailable");
       setFeedback({ success: true, message: response.message });
       setForm(initialForm);
     } catch (error) {

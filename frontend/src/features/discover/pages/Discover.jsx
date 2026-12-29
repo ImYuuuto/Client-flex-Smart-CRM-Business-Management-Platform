@@ -181,7 +181,7 @@ const Discover = () => {
                 </h2>
 
                 <p className="mt-1 text-xs text-slate-500">
-                  Manage your team's daily activities.
+                  Illustrative sample data for a demonstration workspace.
                 </p>
 
                 <div className="mt-5 grid grid-cols-2 gap-3">

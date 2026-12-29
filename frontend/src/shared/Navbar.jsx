@@ -14,13 +14,13 @@ const Navbar = () => {
 
   return (
     <nav className="border-b border-slate-800 bg-slate-950 text-white">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center">
-          <Logo variant="dark" className="w-44" />
+          <Logo variant="dark" className="w-32 sm:w-44" />
         </Link>
 
         {/* Navigation links */}
-        <div className="flex items-center gap-6">
+        <div className="order-last flex w-full flex-wrap items-center justify-center gap-4 sm:order-none sm:w-auto sm:gap-6">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -38,7 +38,7 @@ const Navbar = () => {
         </div>
 
         {/* Authentication buttons */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {!checkingAuth &&
             (user ? (
               <Link

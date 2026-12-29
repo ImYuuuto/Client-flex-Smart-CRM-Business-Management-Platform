@@ -1,81 +1,75 @@
 import { create } from "zustand";
 import { login, register, getMe, logout } from "../services/authService";
+import { advanceSessionGeneration, getSessionGeneration } from "../../../utils/sessionGeneration";
 
 const authStore = create((set) => ({
   user: null,
   loading: false,
   checkingAuth: true,
+  authError: null,
 
-  //LOGIN A USER
   login: async (data) => {
-    set({ loading: true });
-
+    const generation = advanceSessionGeneration();
+    set({ loading: true, authError: null });
     try {
       const result = await login(data);
-
-      set({
-        user: result.data,
-        loading: false,
-      });
+      if (!result?.success || !result.data?.id) throw new Error("Server temporarily unavailable");
+      if (generation === getSessionGeneration()) {
+        advanceSessionGeneration();
+        set({ user: result.data, checkingAuth: false, loading: false });
+      }
       return result;
-    } catch (error) {
-      set({ loading: false });
-      throw error;
+    } finally {
+      if (generation === getSessionGeneration()) set({ loading: false });
     }
   },
 
-  // REGISTER A COMPANY
   register: async (data) => {
     set({ loading: true });
-
     try {
       const result = await register(data);
-
+      if (!result?.success) throw new Error("Server temporarily unavailable");
       return result;
-    } catch (error) {
-      throw error;
     } finally {
       set({ loading: false });
     }
   },
 
-  // GET ME
   checkAuth: async () => {
-    set({ checkingAuth: true });
-
+    const generation = getSessionGeneration();
+    set({ checkingAuth: true, authError: null });
     try {
       const result = await getMe();
-
-      set({
-        user: result.data,
-      });
+      if (!result?.success || !result.data?.id) throw new Error("Server temporarily unavailable");
+      if (generation === getSessionGeneration()) set({ user: result.data });
     } catch (error) {
-      set({ user: null });
+      if (generation !== getSessionGeneration()) return;
+      if ([401, 403].includes(error.response?.status)) {
+        const { default: clearSession } = await import("../../../utils/clearSession");
+        if (generation === getSessionGeneration()) clearSession();
+      } else {
+        set({ authError: "The server is temporarily unavailable. It may be waking up. Please retry." });
+      }
     } finally {
-      set({ checkingAuth: false });
+      if (generation === getSessionGeneration()) set({ checkingAuth: false });
     }
   },
 
-  //LOG OUT
   logout: async () => {
     set({ loading: true });
-
     try {
-      await logout();
-
-      set({ user: null });
-    } catch (error) {
-      throw error;
+      const result = await logout();
+      if (!result?.success) throw new Error("Server temporarily unavailable");
+      advanceSessionGeneration();
+      set({ user: null, authError: null });
     } finally {
       set({ loading: false });
     }
   },
+
   clearAuth: () => {
-    set({
-      user: null,
-      loading: false,
-      checkingAuth: false,
-    });
+    advanceSessionGeneration();
+    set({ user: null, loading: false, checkingAuth: false, authError: null });
   },
 }));
 
