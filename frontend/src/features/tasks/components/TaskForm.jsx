@@ -4,6 +4,7 @@ const TaskForm = ({
   task = null,
   employees = [],
   customers = [],
+  fixedCustomer = null,
   onSubmit,
   onCancel,
   loading = false,
@@ -12,9 +13,9 @@ const TaskForm = ({
     title: task?.title || "",
     description: task?.description || "",
     assigned_to: task?.assigned_to || "",
-    customer_id: task?.customer_id || "",
+    customer_id: fixedCustomer?.id ?? task?.customer_id ?? "",
     priority: task?.priority || "medium",
-    due_date: task?.due_date || "",
+    due_date: task?.due_date?.slice(0, 10) || "",
   });
 
   const [errors, setErrors] = useState({});
@@ -35,6 +36,7 @@ const TaskForm = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     const validationErrors = {};
 
@@ -66,7 +68,7 @@ const TaskForm = ({
         due_date: formData.due_date || null,
       });
     } catch (error) {
-      
+
       setErrors({
         general:
           error.response?.data?.message ||
@@ -84,131 +86,134 @@ const TaskForm = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-      {/* Title */}
-      <div>
-        <label htmlFor="title" className={labelClass}>
-          Task Title *
-        </label>
-
-        <input
-          id="title"
-          name="title"
-          type="text"
-          placeholder="Enter task title"
-          value={formData.title}
-          onChange={handleChange}
-          className={inputClass}
-        />
-
-        {errors.title && <p className={errorClass}>{errors.title}</p>}
-      </div>
-
-      {/* Description */}
-      <div>
-        <label htmlFor="description" className={labelClass}>
-          Description
-        </label>
-
-        <textarea
-          id="description"
-          name="description"
-          rows={4}
-          placeholder="Describe the task..."
-          value={formData.description}
-          onChange={handleChange}
-          className={`${inputClass} resize-y`}
-        />
-      </div>
-
-      {/* Assigned employee */}
-      <div>
-        <label htmlFor="assigned_to" className={labelClass}>
-          Assigned To *
-        </label>
-
-        <select
-          id="assigned_to"
-          name="assigned_to"
-          value={formData.assigned_to}
-          onChange={handleChange}
-          className={inputClass}
-        >
-          <option value="">Select a team member</option>
-
-          {employees.map((employee) => (
-            <option key={employee.id} value={employee.id}>
-              {employee.name}
-            </option>
-          ))}
-        </select>
-
-        {errors.assigned_to && (
-          <p className={errorClass}>{errors.assigned_to}</p>
-        )}
-      </div>
-
-      {/* Customer */}
-      <div>
-        <label htmlFor="customer_id" className={labelClass}>
-          Related Customer (optional)
-        </label>
-
-        <select
-          id="customer_id"
-          name="customer_id"
-          value={formData.customer_id}
-          onChange={handleChange}
-          className={inputClass}
-        >
-          <option value="">No customer</option>
-
-          {customers.map((customer) => (
-            <option key={customer.id} value={customer.id}>
-              {customer.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        {/* Priority */}
+      <fieldset disabled={loading} className="space-y-4">
+        {/* Title */}
         <div>
-          <label htmlFor="priority" className={labelClass}>
-            Priority
-          </label>
-
-          <select
-            id="priority"
-            name="priority"
-            value={formData.priority}
-            onChange={handleChange}
-            className={inputClass}
-          >
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-          </select>
-        </div>
-
-        {/* Due date */}
-        <div>
-          <label htmlFor="due_date" className={labelClass}>
-            Due Date
+          <label htmlFor="title" className={labelClass}>
+            Task Title *
           </label>
 
           <input
-            id="due_date"
-            name="due_date"
-            type="date"
-            value={formData.due_date}
+            id="title"
+            name="title"
+            type="text"
+            placeholder="Enter task title"
+            value={formData.title}
             onChange={handleChange}
             className={inputClass}
           />
+
+          {errors.title && <p className={errorClass}>{errors.title}</p>}
         </div>
-      </div>
 
-      {errors.general && <p className={errorClass}>{errors.general}</p>}
+        {/* Description */}
+        <div>
+          <label htmlFor="description" className={labelClass}>
+            Description
+          </label>
 
+          <textarea
+            id="description"
+            name="description"
+            rows={4}
+            placeholder="Describe the task..."
+            value={formData.description}
+            onChange={handleChange}
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+
+        {/* Assigned employee */}
+        <div>
+          <label htmlFor="assigned_to" className={labelClass}>
+            Assigned To *
+          </label>
+
+          <select
+            id="assigned_to"
+            name="assigned_to"
+            value={formData.assigned_to}
+            onChange={handleChange}
+            className={inputClass}
+          >
+            <option value="">Select a team member</option>
+
+            {employees.map((employee) => (
+              <option key={employee.id} value={employee.id}>
+                {employee.name}
+              </option>
+            ))}
+          </select>
+
+          {errors.assigned_to && (
+            <p className={errorClass}>{errors.assigned_to}</p>
+          )}
+        </div>
+
+        {/* Customer */}
+        <div>
+          <label htmlFor="customer_id" className={labelClass}>
+            Related Customer (optional)
+          </label>
+
+          <select
+            id="customer_id"
+            name="customer_id"
+            value={formData.customer_id}
+            disabled={Boolean(fixedCustomer)}
+            onChange={handleChange}
+            className={inputClass}
+          >
+            <option value="">No customer</option>
+
+            {customers.map((customer) => (
+              <option key={customer.id} value={customer.id}>
+                {customer.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Priority */}
+          <div>
+            <label htmlFor="priority" className={labelClass}>
+              Priority
+            </label>
+
+            <select
+              id="priority"
+              name="priority"
+              value={formData.priority}
+              onChange={handleChange}
+              className={inputClass}
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          {/* Due date */}
+          <div>
+            <label htmlFor="due_date" className={labelClass}>
+              Due Date
+            </label>
+
+            <input
+              id="due_date"
+              name="due_date"
+              type="date"
+              value={formData.due_date}
+              onChange={handleChange}
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        {errors.general && <p className={errorClass}>{errors.general}</p>}
+
+      </fieldset>
       {/* Form actions */}
       <div className="flex justify-end gap-3 border-t border-stone-200 pt-4">
         <button

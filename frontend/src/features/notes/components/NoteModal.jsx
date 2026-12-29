@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import NoteForm from "./NoteForm";
 
-export default function NoteModal({ isOpen, onClose, note, customers, onSubmit, loading }) {
+export default function NoteModal({ isOpen, onClose, note, customers, fixedCustomer = null, onSubmit, loading }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function NoteModal({ isOpen, onClose, note, customers, onSubmit, 
             </button>
           </div>
           <div className="p-6">
-            <NoteForm key={note?.id ?? "new"} note={note} customers={customers}
+            <NoteForm key={note?.id ?? "new"} note={note} customers={customers} fixedCustomer={fixedCustomer}
               onSubmit={onSubmit} onCancel={onClose} loading={loading} />
           </div>
         </div>

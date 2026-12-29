@@ -7,6 +7,7 @@ const TaskTable = ({
   onComplete,
   isAdmin = false,
   optionsReady = false,
+  submitting = false,
 }) => {
   const priorityColors = {
     low: "bg-slate-100 text-slate-600",
@@ -82,7 +83,7 @@ const TaskTable = ({
 
             {/* Due date */}
             <td className="px-5 py-4 text-slate-600">
-              {task.due_date || "No deadline"}
+              {task.due_date?.slice(0, 10) || "No deadline"}
             </td>
 
             {/* Actions */}
@@ -91,6 +92,7 @@ const TaskTable = ({
                 {task.status === "pending" && (
                   <button
                     onClick={() => onComplete(task.id)}
+                    disabled={submitting}
                     title="Complete task"
                     className="rounded-md p-2 text-green-600 hover:bg-green-50"
                   >
@@ -102,7 +104,7 @@ const TaskTable = ({
                   <>
                     <button
                       onClick={() => onEdit(task)}
-                      disabled={!optionsReady}
+                      disabled={!optionsReady || submitting}
                       title="Edit task"
                       className="rounded-md p-2 text-sky-600 hover:bg-sky-50 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
@@ -111,6 +113,7 @@ const TaskTable = ({
 
                     <button
                       onClick={() => onDelete(task.id)}
+                      disabled={submitting}
                       title="Delete task"
                       className="rounded-md p-2 text-red-600 hover:bg-red-50"
                     >

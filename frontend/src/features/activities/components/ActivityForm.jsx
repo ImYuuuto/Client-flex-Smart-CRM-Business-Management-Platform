@@ -5,12 +5,12 @@ import { ACTIVITY_TYPES } from "../constants/activityTypes";
 
 const inputClass = "w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-sky-500 disabled:bg-slate-100";
 
-export default function ActivityForm({ activity, customers, onSubmit, onCancel, loading }) {
+export default function ActivityForm({ activity, customers, fixedCustomer = null, onSubmit, onCancel, loading }) {
   const [form, setForm] = useState(() => ({
     title: activity?.title ?? "",
     description: activity?.description ?? "",
     type: activity?.type ?? "other",
-    customer_id: activity?.customer_id ?? "",
+    customer_id: fixedCustomer?.id ?? activity?.customer_id ?? "",
     activity_date: toLocalDateTime(activity?.activity_date ?? new Date()),
   }));
   const [errors, setErrors] = useState({});
@@ -65,7 +65,7 @@ export default function ActivityForm({ activity, customers, onSubmit, onCancel, 
           {activity ? (
             <input id="activity-customer" value={activity.customer_name} readOnly className={`${inputClass} bg-slate-50`} />
           ) : (
-            <select id="activity-customer" {...inputProps("customer_id")}>
+            <select id="activity-customer" disabled={Boolean(fixedCustomer)} {...inputProps("customer_id")}>
               <option value="">Select a customer</option>
               {customers.map((customer) => (
                 <option key={customer.id} value={customer.id}>

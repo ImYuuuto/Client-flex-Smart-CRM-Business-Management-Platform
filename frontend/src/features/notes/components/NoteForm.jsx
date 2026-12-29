@@ -3,11 +3,11 @@ import { validateNoteForm } from "../validation/notesSchema";
 
 const inputClass = "w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-sky-500 disabled:bg-slate-100";
 
-export default function NoteForm({ note, customers, onSubmit, onCancel, loading }) {
+export default function NoteForm({ note, customers, fixedCustomer = null, onSubmit, onCancel, loading }) {
   const [form, setForm] = useState({
     title: note?.title ?? "",
     content: note?.content ?? "",
-    customer_id: note?.customer_id ?? "",
+    customer_id: fixedCustomer?.id ?? note?.customer_id ?? "",
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -55,7 +55,7 @@ export default function NoteForm({ note, customers, onSubmit, onCancel, loading 
           {note ? (
             <input id="note-customer" value={note.customer_name} readOnly className={`${inputClass} bg-slate-50`} />
           ) : (
-            <select id="note-customer" name="customer_id" value={form.customer_id} onChange={handleChange} className={inputClass}>
+            <select id="note-customer" disabled={Boolean(fixedCustomer)} name="customer_id" value={form.customer_id} onChange={handleChange} className={inputClass}>
               <option value="">Select a customer</option>
               {customers.map((customer) => (
                 <option key={customer.id} value={customer.id}>

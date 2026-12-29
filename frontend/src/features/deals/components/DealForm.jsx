@@ -7,6 +7,7 @@ const inputClass =
 export default function DealForm({
   deal = null,
   customers = [],
+  fixedCustomer = null,
   employees = [],
   isAdmin = false,
   onSubmit,
@@ -16,7 +17,7 @@ export default function DealForm({
   const [form, setForm] = useState({
     title: deal?.title ?? "",
     description: deal?.description ?? "",
-    customer_id: deal?.customer_id ?? "",
+    customer_id: fixedCustomer?.id ?? deal?.customer_id ?? "",
     assigned_to: deal?.assigned_to ?? "",
     value: deal?.value ?? "",
     expected_close_date: deal?.expected_close_date?.slice(0, 10) ?? "",
@@ -43,6 +44,7 @@ export default function DealForm({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
     setErrors({});
     setServerError("");
@@ -115,6 +117,7 @@ export default function DealForm({
             id="deal-customer"
             name="customer_id"
             value={form.customer_id}
+            disabled={Boolean(fixedCustomer)}
             onChange={handleChange}
             className={inputClass}
           >

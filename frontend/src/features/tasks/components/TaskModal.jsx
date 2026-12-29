@@ -7,6 +7,7 @@ const TaskModal = ({
   task = null,
   employees = [],
   customers = [],
+  fixedCustomer = null,
   onSubmit,
   loading = false,
 }) => {
@@ -58,6 +59,7 @@ const TaskModal = ({
           task={task}
           employees={employees}
           customers={customers}
+            fixedCustomer={fixedCustomer}
           onSubmit={onSubmit}
           onCancel={onClose}
           loading={loading}

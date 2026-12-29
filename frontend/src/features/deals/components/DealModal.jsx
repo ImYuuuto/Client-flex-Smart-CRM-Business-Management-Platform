@@ -6,6 +6,7 @@ export default function DealModal({
   onClose,
   deal = null,
   customers = [],
+  fixedCustomer = null,
   employees = [],
   isAdmin = false,
   onSubmit,
@@ -57,6 +58,7 @@ export default function DealModal({
             key={deal?.id ?? "new"}
             deal={deal}
             customers={customers}
+            fixedCustomer={fixedCustomer}
             employees={employees}
             isAdmin={isAdmin}
             onSubmit={onSubmit}

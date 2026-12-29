@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import ActivityForm from "./ActivityForm";
 
-export default function ActivityModal({ isOpen, onClose, activity, customers, onSubmit, loading }) {
+export default function ActivityModal({ isOpen, onClose, activity, customers, fixedCustomer = null, onSubmit, loading }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function ActivityModal({ isOpen, onClose, activity, customers, on
               className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 disabled:opacity-50"><X size={22} /></button>
           </div>
           <div className="p-6">
-            <ActivityForm key={activity?.id ?? "new"} activity={activity} customers={customers}
+            <ActivityForm key={activity?.id ?? "new"} activity={activity} customers={customers} fixedCustomer={fixedCustomer}
               onSubmit={onSubmit} onCancel={onClose} loading={loading} />
           </div>
         </div>
