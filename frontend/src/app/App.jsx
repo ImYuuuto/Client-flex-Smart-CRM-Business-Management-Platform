@@ -25,6 +25,7 @@ import Customers from "../features/customers/pages/Customers";
 import Employees from "../features/employees/pages/Employees";
 import Deals from "../features/deals/pages/Deals";
 import Notes from "../features/notes/pages/Notes";
+import Activities from "../features/activities/pages/Activities";
 
 function App() {
   const checkAuth = authStore((state) => state.checkAuth);
@@ -56,6 +57,7 @@ function App() {
           <Route path="/customers" element={<Customers />} />
           <Route path="/deals" element={<Deals />} />
           <Route path="/notes" element={<Notes />} />
+          <Route path="/activities" element={<Activities />} />
           {/* Admin-only routes */}
           <Route element={<RoleRoute allowedRoles={["admin"]} />}>
             <Route path="/employees" element={<Employees />} />

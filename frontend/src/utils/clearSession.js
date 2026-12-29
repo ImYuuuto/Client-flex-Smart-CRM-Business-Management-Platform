@@ -2,6 +2,7 @@ import authStore from "../features/auth/store/authStore";
 import customerStore from "../features/customers/stores/customerStore";
 import dealStore from "../features/deals/stores/dealStore";
 import noteStore from "../features/notes/stores/noteStore";
+import activityStore from "../features/activities/stores/activityStore";
 import employeeStore from "../features/employees/stores/employeeStore";
 import taskStore from "../features/tasks/stores/taskStore";
 
@@ -12,6 +13,7 @@ const clearSession = () => {
   authStore.getState().clearAuth();
   dealStore.getState().clearDeals();
   noteStore.getState().clearNotes();
+  activityStore.getState().clearActivities();
 };
 
 export default clearSession;

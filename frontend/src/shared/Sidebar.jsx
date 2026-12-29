@@ -7,6 +7,7 @@ import {
   UsersRound,
   BriefcaseBusiness,
   StickyNote,
+  History,
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -34,6 +35,12 @@ const Sidebar = ({ user, onLogout }) => {
       label: "Notes",
       path: "/notes",
       icon: StickyNote,
+      roles: ["admin", "employee"],
+    },
+    {
+      label: "Activities",
+      path: "/activities",
+      icon: History,
       roles: ["admin", "employee"],
     },
     {
