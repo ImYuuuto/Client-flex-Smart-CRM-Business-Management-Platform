@@ -8,6 +8,7 @@ import healthRoutes from "./modules/health/health.routes.js";
 import taskRoutes from "./modules/tasks/tasks.routes.js";
 import customerRoutes from "./modules/customers/customers.routes.js";
 import employeeRoutes from "./modules/employees/employees.routes.js";
+import dealsRoutes from "./modules/deals/deals.routes.js";
 
 dotenv.config();
 const PORT = process.env.PORT || 5001;
@@ -28,6 +29,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/employees", employeeRoutes);
+app.use("/api/deals", dealsRoutes);
 
 app.use(errorHandler);
 
