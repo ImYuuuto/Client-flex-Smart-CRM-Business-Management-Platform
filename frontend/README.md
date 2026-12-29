@@ -49,7 +49,7 @@ frontend/
 ## Feature-Based Architecture
 
 The application is organized into independent business features:
-authentication, tasks, customers, employees, deals, and notes.
+authentication, tasks, customers, employees, deals, notes, and activities.
 
 Each feature separates its interface, state management, and API logic.
 
@@ -93,7 +93,6 @@ flowchart TD
 
 | Command | Description |
 |---------|-------------|
-| npm test | Run Notes tests with Node.js 24 (mocked dependencies) |
 | npm run dev | Start the development server |
 | npm run build | Generate the production build |
 | npm run lint | Analyze source code |
@@ -149,6 +148,19 @@ are immutable after creation. Server permissions remain authoritative.
 The `features/notes/` module separates components, page, Axios service,
 Zustand store, and Zod validation. Successful mutations update local state;
 session cleanup resets the store and ignores stale responses.
+
+### Activities Management
+
+The protected `/activities` page displays completed customer interactions
+in a reusable timeline grouped by local calendar date. Statistics cover
+all accessible activities; combined filters cover text, type, customer,
+inclusive date range and author (administrators only).
+
+Administrators manage company activities; employees can read and create
+for assigned customers, and change only their own activities on those
+customers. The create/edit form uses separate Zod validation and converts
+local date/time to UTC for the API. Customer and author are immutable.
+The Zustand store synchronizes mutations and clears data on session cleanup.
 
 ## UI Design and Branding
 

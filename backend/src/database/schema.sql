@@ -138,13 +138,19 @@ CREATE TABLE activities (
         'email',
         'meeting',
         'other'
-    ) DEFAULT 'other',
+    ) NOT NULL DEFAULT 'other',
+    title VARCHAR(150) NOT NULL,
     description TEXT NOT NULL,
+    activity_date DATETIME NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (company_id) REFERENCES companies (id),
-    FOREIGN KEY (customer_id) REFERENCES customers (id),
+    FOREIGN KEY (customer_id) REFERENCES customers (id) ON DELETE RESTRICT,
     FOREIGN KEY (user_id) REFERENCES users (id),
-    INDEX idx_activities_company (company_id, created_at)
+    INDEX idx_activities_company (company_id, created_at),
+    INDEX idx_activities_customer (company_id, customer_id),
+    INDEX idx_activities_author (company_id, user_id),
+    INDEX idx_activities_date (company_id, activity_date)
 );
 
 -- =====================================

@@ -31,7 +31,6 @@ The backend uses ECMAScript Modules (ESM) with `import` and `export`.
 
 | Command | Description |
 |---------|-------------|
-| npm test | Run Notes tests with Node.js 24 (mocked dependencies) |
 | npm run dev | Start the development server with Nodemon |
 | npm start | Start the server using Node.js |
 
@@ -199,6 +198,37 @@ validation, and checks current assignment and authorship in SQL mutations.
 The committed schema includes title and composite customer/author indexes;
 verify the live database has these changes before using the endpoints.
 Customer deletion remains restricted while related notes exist.
+
+### Activities Management
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /activities | Admin, Employee |
+| GET | /activities/options | Admin, Employee |
+| GET | /activities/:id | Admin, Employee |
+| POST | /activities | Admin, Employee |
+| PUT | /activities/:id | Admin, Employee (own activities only) |
+| DELETE | /activities/:id | Admin, Employee (own activities only) |
+
+Activities record interactions that already happened. Employees can read
+and create for currently assigned customers, and edit/delete only their
+own records for those customers. Administrators manage all company records.
+Inaccessible resources return 404; modifying another author's accessible
+record as an employee returns 403. Author and customer cannot be changed.
+
+Create accepts `title` (2–150 characters), `description` (1–5000),
+`type` (call, email, meeting, other), `activity_date` and `customer_id`
+(positive integer). Update accepts the same fields except customer_id.
+Dates must be UTC ISO 8601 at second precision (e.g.
+`2026-01-01T09:00:00Z`) and cannot be in the future. The database stores
+activity_date as a UTC DATETIME; the API serializes it back to UTC.
+Creation/update timestamps are separate and returned in UTC.
+
+The routes/controller/service module returns customer and author names,
+ordered by activity_date DESC then id DESC. Options returns scoped customers
+and, for admins, active users plus historical authors. Customer deletion
+is restricted when activities exist. Apply the agreed migration to an
+existing database before use; the schema file contains the target structure.
 
 ### Session Revocation
 
