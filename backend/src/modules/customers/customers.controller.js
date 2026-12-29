@@ -4,6 +4,16 @@ import {
   updateCustomerSchema,
 } from "../../validation/customerSchema.js";
 import * as customerService from "./customers.service.js";
+import AppError from "../../utils/AppError.js";
+
+export const getCustomerDetails = async (req, res) => {
+  const result = customerIdSchema.safeParse(req.params.id);
+  if (!result.success) {
+    throw new AppError("Invalid customer ID", 400);
+  }
+  const data = await customerService.getCustomerDetails(result.data, req.user);
+  res.status(200).json({ success: true, data });
+};
 
 export const getCustomers = async (req, res) => {
   const customers = await customerService.getCustomers(req.user);

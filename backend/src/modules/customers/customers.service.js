@@ -1,5 +1,9 @@
 import db from "../../config/db.js";
 import AppError from "../../utils/AppError.js";
+import { getTasks } from "../tasks/tasks.service.js";
+import { getDeals } from "../deals/deals.service.js";
+import { getNotes } from "../notes/notes.service.js";
+import { getActivities } from "../activities/activities.service.js";
 
 //=================================================================
 // HELPER FUNCTIONS
@@ -78,6 +82,34 @@ export const getCustomerById = async (id, user) => {
   }
 
   return customers[0];
+};
+
+export const getCustomerDetails = async (id, user) => {
+  await getCustomerById(id, user);
+
+  const [tasks, deals, notes, activities] = await Promise.all([
+    getTasks(user, id),
+    getDeals(user, id),
+    getNotes(user, id),
+    getActivities(user, id),
+  ]);
+
+  // Recheck access before returning in case the customer was reassigned.
+  const customer = await getCustomerById(id, user);
+
+  return {
+    customer,
+    stats: {
+      tasks: tasks.length,
+      deals: deals.length,
+      notes: notes.length,
+      activities: activities.length,
+    },
+    tasks,
+    deals,
+    notes,
+    activities,
+  };
 };
 
 // CREATE A CUSTOMER

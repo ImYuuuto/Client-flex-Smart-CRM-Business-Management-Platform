@@ -41,12 +41,12 @@ const serialize = ({ created_at_epoch, updated_at_epoch, ...activity }) => ({
   updated_at: fromEpoch(updated_at_epoch),
 });
 
-export const getActivities = async (user) => {
+export const getActivities = async (user, customerId = null) => {
   const [rows] = await db.query(
     `SELECT ${fields} ${joins}
-     WHERE a.company_id = ?${customerScope(user)}
+     WHERE a.company_id = ?${customerScope(user)}${customerId != null ? " AND a.customer_id = ?" : ""}
      ORDER BY a.activity_date DESC, a.id DESC`,
-    [user.company_id, ...scopeParams(user)],
+    [user.company_id, ...scopeParams(user), ...(customerId != null ? [customerId] : [])],
   );
   return rows.map(serialize);
 };

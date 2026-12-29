@@ -1,7 +1,7 @@
 import db from "../../config/db.js";
 import AppError from "../../utils/AppError.js";
 // GET ALL TASKS
-export const getTasks = async (user) => {
+export const getTasks = async (user, customerId = null) => {
   let query = `
     SELECT
       t.*,
@@ -22,6 +22,15 @@ export const getTasks = async (user) => {
   if (user.role === "employee") {
     query += " AND t.assigned_to = ?";
     params.push(user.id);
+  }
+
+  if (customerId != null) {
+    query += " AND t.customer_id = ? AND c.id IS NOT NULL";
+    params.push(customerId);
+    if (user.role === "employee") {
+      query += " AND c.assigned_to = ?";
+      params.push(user.id);
+    }
   }
 
   query += " ORDER BY t.created_at DESC";

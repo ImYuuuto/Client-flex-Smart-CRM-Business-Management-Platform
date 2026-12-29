@@ -22,6 +22,12 @@ router.get(
 );
 
 router.get(
+  "/:id/details",
+  authorize("admin", "employee"),
+  customerController.getCustomerDetails,
+);
+
+router.get(
   "/:id",
   authorize("admin", "employee"),
   customerController.getCustomerById,

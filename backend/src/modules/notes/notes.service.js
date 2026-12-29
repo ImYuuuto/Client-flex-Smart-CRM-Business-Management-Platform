@@ -27,12 +27,12 @@ const mutationScope = (user) =>
 const mutationParams = (user) =>
   user.role === "employee" ? [user.id, user.id] : [];
 
-export const getNotes = async (user) => {
+export const getNotes = async (user, customerId = null) => {
   const [rows] = await db.query(
     `SELECT ${fields} ${joins}
-     WHERE n.company_id = ?${customerScope(user)}
+     WHERE n.company_id = ?${customerScope(user)}${customerId != null ? " AND n.customer_id = ?" : ""}
      ORDER BY n.created_at DESC, n.id DESC`,
-    [user.company_id, ...scopeParams(user)],
+    [user.company_id, ...scopeParams(user), ...(customerId != null ? [customerId] : [])],
   );
   return rows;
 };

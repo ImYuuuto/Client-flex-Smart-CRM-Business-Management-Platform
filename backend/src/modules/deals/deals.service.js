@@ -30,7 +30,7 @@ const dealJoins = `
 
 // GET ALL DEALS
 
-export const getDeals = async (user) => {
+export const getDeals = async (user, customerId = null) => {
   let query = `
     SELECT ${dealFields}
     ${dealJoins}
@@ -42,6 +42,15 @@ export const getDeals = async (user) => {
   if (user.role === "employee") {
     query += " AND d.assigned_to = ?";
     params.push(user.id);
+  }
+
+  if (customerId != null) {
+    query += " AND d.customer_id = ? AND c.id IS NOT NULL";
+    params.push(customerId);
+    if (user.role === "employee") {
+      query += " AND c.assigned_to = ?";
+      params.push(user.id);
+    }
   }
 
   query += " ORDER BY d.created_at DESC";
