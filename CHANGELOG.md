@@ -6,16 +6,22 @@ All notable changes to Client Flex will be documented in this file.
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.1.0] - 2026-12-31
+
+### Added
+
 - Show/hide password toggle across authentication and employee management forms.
-- Global Sonner toast notifications for user-triggered authentication, CRM and contact operations.
-- Reusable dashboard breadcrumbs, including dynamic customer names and accessible parent navigation.
-- Reusable responsive skeleton loaders across the dashboard and CRM modules, with reduced-motion support and cached content preserved during background refreshes.
+- Global toast notifications with Sonner for authentication, CRM operations and contact form feedback.
+- Reusable breadcrumb navigation across dashboard pages with dynamic customer names.
+- Reusable skeleton loading components across dashboard and CRM management pages.
 
 ### Changed
 
-- Migrated task and customer form validation to Zod for consistent validation across frontend modules.
-
-### Fixed
+- Migrated task and customer form validation to Zod for consistent frontend validation.
 
 ## [1.0.0] - 2026-12-31
 
