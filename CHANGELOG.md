@@ -7,6 +7,7 @@ All notable changes to Client Flex will be documented in this file.
 ### Added
 
 - Show/hide password toggle across authentication and employee management forms.
+- Global Sonner toast notifications for user-triggered authentication, CRM and contact operations.
 
 ### Changed
 
