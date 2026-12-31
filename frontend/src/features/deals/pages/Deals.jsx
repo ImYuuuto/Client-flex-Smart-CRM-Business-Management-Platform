@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import { Plus, LayoutGrid, List } from "lucide-react";
+import StatsSkeleton from "../../../shared/skeletons/StatsSkeleton";
+import TableSkeleton from "../../../shared/skeletons/TableSkeleton";
+import Skeleton from "../../../shared/skeletons/Skeleton";
+import { PipelineSkeleton } from "../../../shared/skeletons/ContentSkeletons";
 
 import DealStats from "../components/DealStats";
 import DealFilters from "../components/DealFilters";
@@ -9,7 +13,7 @@ import DealModal from "../components/DealModal";
 
 import dealStore from "../stores/dealStore";
 import authStore from "../../auth/store/authStore";
-import { CLOSED_STAGES } from "../constants/dealStages";
+import { CLOSED_STAGES, DEAL_STAGES } from "../constants/dealStages";
 
 const initialFilters = {
   search: "",
@@ -27,6 +31,7 @@ export default function Deals() {
     customers,
     employees,
     loading,
+    hasLoaded,
     submitting,
     optionsLoading,
     error,
@@ -38,6 +43,7 @@ export default function Deals() {
     updateDealStage,
     deleteDeal,
   } = dealStore();
+  const initialLoading = !hasLoaded && !error;
 
   const [filters, setFilters] = useState(initialFilters);
   const [view, setView] = useState("pipeline");
@@ -165,7 +171,7 @@ export default function Deals() {
     onDelete: handleDelete,
     onStageChange: handleStageChange,
     isAdmin,
-    submitting,
+    submitting: loading || submitting,
     optionsReady,
   };
 
@@ -210,7 +216,15 @@ export default function Deals() {
       )}
 
       {/* Statistics */}
-      <DealStats stats={stats} />
+      {initialLoading ? (
+        <StatsSkeleton
+          count={6}
+          variant="inline"
+          className="grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        />
+      ) : (
+        <DealStats stats={stats} />
+      )}
 
       {/* Filters */}
       <DealFilters
@@ -222,9 +236,11 @@ export default function Deals() {
 
       {/* View switcher */}
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-500">
-          {filteredDeals.length} deals found
-        </p>
+        {initialLoading ? (
+          <Skeleton className="h-4 w-24" />
+        ) : (
+          <p className="text-sm text-slate-500">{filteredDeals.length} deals found</p>
+        )}
 
         <div className="flex rounded-lg border border-slate-200 bg-white p-1">
           {[
@@ -249,8 +265,15 @@ export default function Deals() {
       </div>
 
       {/* Content */}
-      {loading ? (
-        <div className="py-16 text-center text-slate-500">Loading deals...</div>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing deals...</p>
+      )}
+      {initialLoading ? (
+        view === "pipeline" ? (
+          <PipelineSkeleton columns={DEAL_STAGES.length} />
+        ) : (
+          <TableSkeleton columns={7} label="Loading deals..." />
+        )
       ) : error ? (
         <div className="rounded-xl bg-red-50 p-6 text-center text-red-600">
           <p>{error}</p>

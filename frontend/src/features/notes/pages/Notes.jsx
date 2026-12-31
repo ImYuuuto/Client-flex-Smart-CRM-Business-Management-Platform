@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Plus, StickyNote } from "lucide-react";
+import { NotesSkeleton } from "../../../shared/skeletons/ContentSkeletons";
 import authStore from "../../auth/store/authStore";
 import noteStore from "../stores/noteStore";
 import NoteCard from "../components/NoteCard";
@@ -13,9 +14,10 @@ export default function Notes() {
   const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const user = authStore((state) => state.user);
   const {
-    notes, customers, loading, submitting, optionsLoading, error, optionsError,
+    notes, customers, loading, hasLoaded, submitting, optionsLoading, error, optionsError,
     getNotes, getNoteOptions, createNote, updateNote, deleteNote,
   } = noteStore();
+  const initialLoading = !hasLoaded && !error;
 
   const [filters, setFilters] = useState(initialFilters);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -82,12 +84,15 @@ export default function Notes() {
           <span>{optionsError}</span><button onClick={getNoteOptions} className="font-semibold underline">Retry</button>
         </div>
       )}
-      {!optionsLoading && !optionsError && customers.length === 0 && !loading && (
+      {!optionsLoading && !optionsError && customers.length === 0 && !loading && !initialLoading && (
         <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-700">You need an available customer before creating a note.</div>
       )}
       <NoteFilters filters={filters} onChange={setFilters} customers={filterCustomers} />
-      {loading ? (
-        <p className="py-16 text-center text-slate-500">Loading notes...</p>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing notes...</p>
+      )}
+      {initialLoading ? (
+        <NotesSkeleton />
       ) : error ? (
         <div role="alert" className="rounded-xl bg-red-50 p-6 text-center text-red-600">
           <p>{error}</p><button onClick={getNotes} className="mt-2 font-medium underline">Try again</button>
@@ -98,7 +103,7 @@ export default function Notes() {
           {filteredNotes.length ? (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
               {filteredNotes.map((note) => (
-                <NoteCard key={note.id} note={note} canModify={canModify(note)} submitting={submitting}
+                <NoteCard key={note.id} note={note} canModify={canModify(note)} submitting={loading || submitting}
                   onEdit={handleEdit} onDelete={handleDelete} />
               ))}
             </div>

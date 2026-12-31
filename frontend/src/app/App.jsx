@@ -20,9 +20,11 @@ import Privacy from "../features/privacy/pages/Privacy";
 import Login from "../features/auth/pages/Login";
 import JoinUs from "../features/auth/pages/JoinUs";
 
+import DashboardSkeleton from "../features/dashboard/components/DashboardSkeleton";
 import { dashboardRoutes } from "./dashboardRoutes";
 
 function App() {
+  const isAdmin = authStore((state) => state.user?.role === "admin");
   const checkAuth = authStore((state) => state.checkAuth);
 
   useEffect(() => {
@@ -51,7 +53,7 @@ function App() {
           {dashboardRoutes.map(({ path, Component, roles }) => {
             const page = (
               <Route key={path} path={path} element={
-                <Suspense fallback={<p role="status" className="text-sm text-slate-500">Loading page...</p>}>
+                <Suspense fallback={<DashboardSkeleton isAdmin={isAdmin} showHeader />}>
                   <Component />
                 </Suspense>
               } />

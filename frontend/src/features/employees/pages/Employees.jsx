@@ -1,3 +1,5 @@
+import StatsSkeleton from "../../../shared/skeletons/StatsSkeleton";
+import TableSkeleton from "../../../shared/skeletons/TableSkeleton";
 import authStore from "../../auth/store/authStore";
 import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
@@ -15,6 +17,7 @@ const Employees = () => {
   const {
     employees,
     loading,
+    hasLoaded,
     submitting,
     error,
     getEmployees,
@@ -23,6 +26,7 @@ const Employees = () => {
     updateEmployeeStatus,
     resetEmployeePassword,
   } = employeeStore();
+  const initialLoading = !hasLoaded && !error;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
@@ -153,19 +157,25 @@ const Employees = () => {
       </div>
 
       {/* Statistics */}
-      <EmployeeStats stats={stats} />
+      {initialLoading ? (
+        <StatsSkeleton
+          count={3}
+          variant="stack"
+          className="grid-cols-1 gap-4 sm:grid-cols-3"
+        />
+      ) : (
+        <EmployeeStats stats={stats} />
+      )}
 
       {/* Filters */}
       <EmployeeFilters filters={filters} onChange={handleFilterChange} />
 
       {/* Employee table */}
-      {loading ? (
-        <div className="flex justify-center py-12">
-          <div
-            className="h-8 w-8 animate-spin rounded-full
-            border-4 border-slate-200 border-t-sky-600"
-          />
-        </div>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing employees...</p>
+      )}
+      {initialLoading ? (
+        <TableSkeleton columns={4} label="Loading employees..." />
       ) : error ? (
         <div
           className="rounded-xl border border-red-200
@@ -188,7 +198,7 @@ const Employees = () => {
           onEdit={handleEdit}
           onToggleStatus={handleToggleStatus}
           onResetPassword={handleResetPassword}
-          submitting={submitting}
+          submitting={loading || submitting}
         />
       )}
 

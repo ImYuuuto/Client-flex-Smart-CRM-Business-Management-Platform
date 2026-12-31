@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
+import StatsSkeleton from "../../../shared/skeletons/StatsSkeleton";
+import Skeleton from "../../../shared/skeletons/Skeleton";
+import SkeletonStatus from "../../../shared/skeletons/SkeletonStatus";
+import { TimelineSkeleton } from "../../../shared/skeletons/ContentSkeletons";
 import authStore from "../../auth/store/authStore";
 import activityStore from "../stores/activityStore";
 import ActivityStats from "../components/ActivityStats";
@@ -21,6 +25,7 @@ export default function Activities() {
     customers,
     authors,
     loading,
+    hasLoaded,
     submitting,
     optionsLoading,
     error,
@@ -31,6 +36,7 @@ export default function Activities() {
     updateActivity,
     deleteActivity,
   } = activityStore();
+  const initialLoading = !hasLoaded && !error;
 
   const [filters, setFilters] = useState(initialActivityFilters);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -142,13 +148,21 @@ export default function Activities() {
       {!optionsLoading &&
         !optionsError &&
         customers.length === 0 &&
-        !loading && (
+        !loading && !initialLoading && (
           <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-700">
             You need an available customer before logging an activity.
           </div>
         )}
 
-      {!loading && !error && <ActivityStats stats={stats} />}
+      {initialLoading ? (
+        <StatsSkeleton
+          count={5}
+          variant="top"
+          className="grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5"
+        />
+      ) : (
+        !error && <ActivityStats stats={stats} />
+      )}
       <ActivityFilters
         filters={filters}
         onChange={setFilters}
@@ -157,10 +171,14 @@ export default function Activities() {
         isAdmin={isAdmin}
       />
 
-      {loading ? (
-        <p className="py-16 text-center text-slate-500">
-          Loading activities...
-        </p>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing activities...</p>
+      )}
+      {initialLoading ? (
+        <SkeletonStatus label="Loading activities..." className="space-y-4">
+          <Skeleton className="h-4 w-28" />
+          <TimelineSkeleton />
+        </SkeletonStatus>
       ) : error ? (
         <div
           role="alert"
@@ -183,7 +201,7 @@ export default function Activities() {
           <ActivityTimeline
             activities={filteredActivities}
             canModify={canModify}
-            submitting={submitting}
+            submitting={loading || submitting}
             onEdit={handleEdit}
             onDelete={handleDelete}
             emptyMessage={

@@ -8,6 +8,7 @@ const CustomerTable = ({
   onDelete,
   isAdmin = false,
   optionsReady = true,
+  submitting = false,
 }) => {
   const readOnly = authStore((state) => Boolean(state.user?.is_demo));
   const statusStyles = {
@@ -110,7 +111,7 @@ const CustomerTable = ({
                   <button
                     type="button"
                     onClick={() => onEdit(customer)}
-                    disabled={readOnly || !optionsReady}
+                    disabled={readOnly || !optionsReady || submitting}
                     className="p-2 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-sky-600 disabled:opacity-50 disabled:cursor-not-allowed"
                     title="Edit customer"
                     aria-label="Edit customer"
@@ -118,7 +119,7 @@ const CustomerTable = ({
                     <Pencil size={17} />
                   </button>
                   {isAdmin && (
-                    <button disabled={readOnly}
+                    <button disabled={readOnly || submitting}
                       type="button"
                       onClick={() => onDelete(customer.id)}
                       className="p-2 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 disabled:cursor-not-allowed"

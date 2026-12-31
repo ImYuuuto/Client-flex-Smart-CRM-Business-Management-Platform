@@ -8,6 +8,7 @@ const customerStore = create((set) => ({
   customers: [],
   employees: [],
 
+  hasLoaded: false,
   loading: false,
   submitting: false,
   optionsLoading: false,
@@ -25,11 +26,12 @@ const customerStore = create((set) => ({
 
       if (currentGeneration !== generation) return;
 
-      set({ customers: result.data });
+      set({ customers: result.data, hasLoaded: true });
     } catch (error) {
       if (currentGeneration !== generation) return;
 
       set({
+        hasLoaded: false,
         error: error.response?.data?.message || "Failed to fetch customers",
       });
     } finally {
@@ -143,6 +145,7 @@ const customerStore = create((set) => ({
     set({
       customers: [],
       employees: [],
+      hasLoaded: false,
       loading: false,
       submitting: false,
       optionsLoading: false,

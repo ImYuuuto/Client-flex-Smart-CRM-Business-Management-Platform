@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import DashboardSkeleton from "../components/DashboardSkeleton";
 import authStore from "../../auth/store/authStore";
 import dashboardStore from "../stores/dashboardStore";
 import DashboardHeader from "../components/DashboardHeader";
@@ -46,12 +47,7 @@ const Dashboard = () => {
           <DashboardContent data={data} isAdmin={user?.role === "admin"} />
         </>
       ) : (
-        <p
-          role="status"
-          className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500"
-        >
-          Loading dashboard...
-        </p>
+        <DashboardSkeleton isAdmin={user?.role === "admin"} />
       )}
     </div>
   );

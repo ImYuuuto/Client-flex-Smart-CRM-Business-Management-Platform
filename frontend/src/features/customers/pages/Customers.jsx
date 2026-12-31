@@ -1,3 +1,5 @@
+import StatsSkeleton from "../../../shared/skeletons/StatsSkeleton";
+import TableSkeleton from "../../../shared/skeletons/TableSkeleton";
 import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -20,6 +22,7 @@ const Customers = () => {
     customers,
     employees,
     loading,
+    hasLoaded,
     submitting,
     optionsLoading,
     error,
@@ -30,6 +33,7 @@ const Customers = () => {
     updateCustomer,
     deleteCustomer,
   } = customerStore();
+  const initialLoading = !hasLoaded && !error;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
@@ -193,7 +197,15 @@ const Customers = () => {
       )}
 
       {/* Statistics */}
-      <CustomerStats stats={stats} />
+      {initialLoading ? (
+        <StatsSkeleton
+          count={4}
+          variant="inline"
+          className="grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        />
+      ) : (
+        <CustomerStats stats={stats} />
+      )}
 
       {/* Filters */}
       <CustomerFilters
@@ -204,12 +216,11 @@ const Customers = () => {
       />
 
       {/* Customer table */}
-      {loading ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-sky-600 rounded-full animate-spin mx-auto mb-3" />
-
-          <p className="text-sm text-slate-500">Loading customers...</p>
-        </div>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing customers...</p>
+      )}
+      {initialLoading ? (
+        <TableSkeleton columns={6} label="Loading customers..." />
       ) : error ? (
         <div className="bg-white border border-red-200 rounded-xl p-12 text-center">
           <p className="text-sm text-red-600 mb-4">{error}</p>
@@ -229,6 +240,7 @@ const Customers = () => {
           onDelete={handleDelete}
           isAdmin={isAdmin}
           optionsReady={optionsReady}
+          submitting={loading || submitting}
         />
       )}
 

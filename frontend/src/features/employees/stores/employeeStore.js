@@ -6,6 +6,7 @@ let generation = 0;
 
 const initialState = {
   employees: [],
+  hasLoaded: false,
   loading: false,
   submitting: false,
   error: null,
@@ -25,11 +26,12 @@ const employeeStore = create((set) => ({
 
       if (currentGeneration !== generation) return;
 
-      set({ employees: result.data });
+      set({ employees: result.data, hasLoaded: true });
     } catch (error) {
       if (currentGeneration !== generation) return;
 
       set({
+        hasLoaded: false,
         error: error.response?.data?.message || "Failed to fetch employees",
       });
     } finally {
