@@ -122,11 +122,20 @@ Both layouts use React Router's `Outlet` to render nested pages.
 - `Footer`: Shared application footer.
 - `Logo`: Reusable branding component with light, dark, and icon variants.
 - `AppToaster`: One responsive, dismissible notification container mounted in `main.jsx`.
+- `shared/skeletons/`: Reusable Tailwind placeholders for tables, statistics,
+  cards, charts, pipelines and timelines. Skeletons have accessible loading
+  labels and pulse only when reduced motion is not requested.
 
 Protected page paths, labels, sidebar icons and role restrictions are defined in
 `src/app/dashboardRoutes.js`. The breadcrumb uses that configuration and the
 existing customer details store to show the loaded customer name, falling back
 to "Customer details" during loading or errors without additional API requests.
+
+Dashboard and customer details use page-specific skeleton layouts. CRM list
+stores track `hasLoaded` (including successful empty responses) alongside
+`loading`, so initial requests show skeletons and background refreshes keep
+the existing content visible. Errors retain their retry UI, and session cleanup
+resets the loading state. Form submission indicators remain unchanged.
 
 ### Notifications
 
