@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validateTaskForm } from "../validation/taskSchema";
 
 const TaskForm = ({
   task = null,
@@ -38,37 +39,16 @@ const TaskForm = ({
     e.preventDefault();
     if (loading) return;
 
-    const validationErrors = {};
-
-    if (formData.title.trim().length < 2) {
-      validationErrors.title = "Task title is required";
-    }
-
-    if (formData.title.trim().length > 150) {
-      validationErrors.title = "Maximum 150 characters";
-    }
-
-    if (!formData.assigned_to) {
-      validationErrors.assigned_to = "Select a team member";
-    }
-
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
+    const result = validateTaskForm(formData);
+    if (!result.success) {
+      setErrors(result.errors);
       return;
     }
 
+    setErrors({});
     try {
-      await onSubmit({
-        ...formData,
-        title: formData.title.trim(),
-        description: formData.description.trim() || null,
-        assigned_to: Number(formData.assigned_to),
-        customer_id: formData.customer_id ? Number(formData.customer_id) : null,
-        due_date: formData.due_date || null,
-      });
+      await onSubmit(result.data);
     } catch (error) {
-
       setErrors({
         general:
           error.response?.data?.message ||
@@ -122,6 +102,7 @@ const TaskForm = ({
             onChange={handleChange}
             className={`${inputClass} resize-y`}
           />
+          {errors.description && <p className={errorClass}>{errors.description}</p>}
         </div>
 
         {/* Assigned employee */}
@@ -173,6 +154,7 @@ const TaskForm = ({
               </option>
             ))}
           </select>
+          {errors.customer_id && <p className={errorClass}>{errors.customer_id}</p>}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -193,6 +175,7 @@ const TaskForm = ({
               <option value="medium">Medium</option>
               <option value="high">High</option>
             </select>
+            {errors.priority && <p className={errorClass}>{errors.priority}</p>}
           </div>
 
           {/* Due date */}
@@ -209,6 +192,7 @@ const TaskForm = ({
               onChange={handleChange}
               className={inputClass}
             />
+            {errors.due_date && <p className={errorClass}>{errors.due_date}</p>}
           </div>
         </div>
 
