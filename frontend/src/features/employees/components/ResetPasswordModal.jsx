@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X, KeyRound } from "lucide-react";
 import { passwordSchema } from "../schemas/employeesSchema";
+import PasswordInput from "../../../shared/PasswordInput";
 
 const ResetPasswordModal = ({
   employee,
@@ -133,10 +134,9 @@ const ResetPasswordModal = ({
                 {label}
               </label>
 
-              <input
+              <PasswordInput
                 id={name}
                 name={name}
-                type="password"
                 autoComplete="new-password"
                 value={form[name]}
                 onChange={handleChange}
