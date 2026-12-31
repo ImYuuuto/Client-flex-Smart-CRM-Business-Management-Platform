@@ -9,6 +9,7 @@ const taskStore = create((set) => ({
   employees: [],
   customers: [],
 
+  hasLoaded: false,
   loading: false,
   submitting: false,
   optionsLoading: false,
@@ -27,11 +28,12 @@ const taskStore = create((set) => ({
 
       if (currentGeneration !== generation) return;
 
-      set({ tasks: result.data });
+      set({ tasks: result.data, hasLoaded: true });
     } catch (error) {
       if (currentGeneration !== generation) return;
 
       set({
+        hasLoaded: false,
         error: error.response?.data?.message || "Failed to fetch tasks",
       });
     } finally {
@@ -172,6 +174,7 @@ const taskStore = create((set) => ({
       tasks: [],
       employees: [],
       customers: [],
+      hasLoaded: false,
       loading: false,
       submitting: false,
       optionsLoading: false,

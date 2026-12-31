@@ -9,6 +9,7 @@ const initialState = {
   customers: [],
   employees: [],
 
+  hasLoaded: false,
   loading: false,
   submitting: false,
   optionsLoading: false,
@@ -31,11 +32,12 @@ const dealStore = create((set) => ({
 
       if (currentGeneration !== generation) return;
 
-      set({ deals: result.data });
+      set({ deals: result.data, hasLoaded: true });
     } catch (error) {
       if (currentGeneration !== generation) return;
 
       set({
+        hasLoaded: false,
         error: error.response?.data?.message || "Failed to retrieve deals",
       });
     } finally {

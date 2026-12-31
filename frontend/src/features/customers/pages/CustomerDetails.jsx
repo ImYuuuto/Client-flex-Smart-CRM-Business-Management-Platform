@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import CustomerDetailsSkeleton from "../components/details/CustomerDetailsSkeleton";
 import authStore from "../../auth/store/authStore";
 import customerStore from "../stores/customerStore";
 import customerDetailsStore from "../stores/customerDetailsStore";
@@ -39,11 +40,7 @@ function CustomerDetailsContent({ customerId }) {
   }, [customerId, isAdmin, openCustomer, leaveCustomer, getCustomerOptions]);
 
   if (loadedId !== customerId || (!data && loading)) {
-    return (
-      <p className="py-16 text-center text-sm text-slate-500">
-        Loading customer details...
-      </p>
-    );
+    return <CustomerDetailsSkeleton />;
   }
 
   if (!data) {

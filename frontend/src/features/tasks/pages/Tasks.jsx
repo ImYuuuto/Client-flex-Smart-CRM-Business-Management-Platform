@@ -1,3 +1,5 @@
+import StatsSkeleton from "../../../shared/skeletons/StatsSkeleton";
+import TableSkeleton from "../../../shared/skeletons/TableSkeleton";
 import { useState, useEffect } from "react";
 import { Plus } from "lucide-react";
 
@@ -27,6 +29,7 @@ const Tasks = () => {
   const {
     tasks,
     loading,
+    hasLoaded,
     submitting,
     error,
     employees,
@@ -40,6 +43,7 @@ const Tasks = () => {
     deleteTask,
     updateTaskStatus,
   } = taskStore();
+  const initialLoading = !hasLoaded && !error;
 
   // Local UI state
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -231,7 +235,15 @@ const Tasks = () => {
         )}
 
       {/* Statistics */}
-      <TaskStats stats={stats} />
+      {initialLoading ? (
+        <StatsSkeleton
+          count={4}
+          variant="header"
+          className="grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        />
+      ) : (
+        <TaskStats stats={stats} />
+      )}
 
       <TaskFilters
         filters={filters}
@@ -241,10 +253,11 @@ const Tasks = () => {
       />
 
       {/* Tasks table */}
-      {loading ? (
-        <div className="rounded-xl border border-slate-200 bg-white py-12 text-center text-sm text-slate-500">
-          Loading tasks...
-        </div>
+      {loading && hasLoaded && (
+        <p role="status" className="sr-only">Refreshing tasks...</p>
+      )}
+      {initialLoading ? (
+        <TableSkeleton columns={6} label="Loading tasks..." />
       ) : error ? (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-600">
           <p>{error}</p>
@@ -261,6 +274,7 @@ const Tasks = () => {
           onComplete={handleComplete}
           isAdmin={isAdmin}
           optionsReady={optionsReady}
+          submitting={loading || submitting}
         />
       )}
 

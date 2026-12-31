@@ -9,6 +9,7 @@ let optionsVersion = 0;
 
 const initialState = {
   activities: [], customers: [], authors: [],
+  hasLoaded: false,
   loading: false, optionsLoading: false, submitting: false,
   error: null, optionsError: null,
 };
@@ -30,6 +31,7 @@ const activityStore = create((set, get) => {
     } catch (error) {
       if (currentGeneration !== generation) return;
       if ([403, 404].includes(error.response?.status)) {
+        set({ activities: [], hasLoaded: false });
         await Promise.all([get().getActivities(), get().getActivityOptions()]);
       }
       if (currentGeneration === generation) throw error;
@@ -47,10 +49,11 @@ const activityStore = create((set, get) => {
       set({ loading: true, error: null });
       try {
         const result = await activityService.getActivities();
-        if (isCurrent()) set({ activities: sortActivities(result.data) });
+        if (isCurrent()) set({ activities: sortActivities(result.data), hasLoaded: true });
       } catch (error) {
         if (isCurrent()) set({
           activities: [],
+          hasLoaded: false,
           error: error.response?.data?.message || "Failed to retrieve activities",
         });
       } finally {

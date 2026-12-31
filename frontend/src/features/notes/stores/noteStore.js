@@ -9,6 +9,7 @@ let optionsVersion = 0;
 const initialState = {
   notes: [],
   customers: [],
+  hasLoaded: false,
   loading: false,
   optionsLoading: false,
   submitting: false,
@@ -33,6 +34,7 @@ const noteStore = create((set, get) => {
       if (currentGeneration !== generation) return;
       if ([403, 404].includes(error.response?.status)) {
         // Permissions may have changed since the list was loaded.
+        set({ notes: [], hasLoaded: false });
         await Promise.all([get().getNotes(), get().getNoteOptions()]);
       }
       if (currentGeneration === generation) throw error;
@@ -50,10 +52,11 @@ const noteStore = create((set, get) => {
       set({ loading: true, error: null });
       try {
         const result = await noteService.getNotes();
-        if (isCurrent()) set({ notes: result.data });
+        if (isCurrent()) set({ notes: result.data, hasLoaded: true });
       } catch (error) {
         if (isCurrent()) set({
           notes: [],
+          hasLoaded: false,
           error: error.response?.data?.message || "Failed to retrieve notes",
         });
       } finally {

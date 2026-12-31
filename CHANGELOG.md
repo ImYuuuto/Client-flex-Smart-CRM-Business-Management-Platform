@@ -9,6 +9,7 @@ All notable changes to Client Flex will be documented in this file.
 - Show/hide password toggle across authentication and employee management forms.
 - Global Sonner toast notifications for user-triggered authentication, CRM and contact operations.
 - Reusable dashboard breadcrumbs, including dynamic customer names and accessible parent navigation.
+- Reusable responsive skeleton loaders across the dashboard and CRM modules, with reduced-motion support and cached content preserved during background refreshes.
 
 ### Changed
 
