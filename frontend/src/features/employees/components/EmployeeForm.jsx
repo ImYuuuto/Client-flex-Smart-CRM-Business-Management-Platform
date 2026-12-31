@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createSchema, employeeSchema } from "../schemas/employeesSchema";
+import PasswordInput from "../../../shared/PasswordInput";
 
 const EmployeeForm = ({
   employee = null,
@@ -82,6 +83,7 @@ const EmployeeForm = ({
       name: "password",
       label: "Password",
       type: "password",
+      Input: PasswordInput,
     });
   }
 
@@ -97,7 +99,7 @@ const EmployeeForm = ({
         </div>
       )}
 
-      {fields.map(({ name, label, type }) => (
+      {fields.map(({ name, label, type, Input = "input" }) => (
         <div key={name}>
           <label
             htmlFor={name}
@@ -108,7 +110,7 @@ const EmployeeForm = ({
             {name !== "phone" && <span className="text-red-500"> *</span>}
           </label>
 
-          <input
+          <Input
             id={name}
             name={name}
             type={type}

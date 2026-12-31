@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { loginSchema } from "../schemas/authSchema";
 import useAuthStore from "../store/authStore";
 import { useState } from "react";
+import PasswordInput from "../../../shared/PasswordInput";
 const LoginForm = () => {
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
@@ -80,9 +81,9 @@ const LoginForm = () => {
           >
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
+            autoComplete="current-password"
             placeholder="•••••••••••"
             className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-stone-400 outline-none focus:border-sky-400"
             onChange={handleChange}

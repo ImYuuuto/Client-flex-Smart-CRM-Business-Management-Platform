@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import authStore from "../store/authStore";
 import { registerSchema } from "../schemas/authSchema";
+import PasswordInput from "../../../shared/PasswordInput";
 
 const JoinUsForm = () => {
   const navigate = useNavigate();
@@ -273,9 +274,8 @@ const JoinUsForm = () => {
             <label htmlFor="password" className={labelClass}>
               Password
             </label>
-            <input
+            <PasswordInput
               id="password"
-              type="password"
               name="admin.password"
               placeholder="•••••••••••"
               autoComplete="new-password"
