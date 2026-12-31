@@ -6,6 +6,7 @@ import { getSessionGeneration } from "../../utils/sessionGeneration";
 
 import Footer from "../../shared/Footer";
 import Sidebar from "../../shared/Sidebar";
+import Breadcrumb from "../../shared/Breadcrumb";
 
 const DashboardLayout = () => {
   const user = authStore((state) => state.user);
@@ -37,6 +38,7 @@ const DashboardLayout = () => {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <main className="flex-1 p-3 sm:p-6 lg:p-8">
+          <Breadcrumb />
           {logoutError && (
             <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
               {logoutError} <button type="button" onClick={handleLogout} className="font-semibold underline">Retry</button>

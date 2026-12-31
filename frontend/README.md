@@ -110,7 +110,7 @@ components to reduce duplication and maintain consistency.
 | Layout | Responsibility |
 |--------|----------------|
 | PublicLayout | Public pages with Navbar and Footer |
-| DashboardLayout | Protected pages with Sidebar and Footer |
+| DashboardLayout | Protected pages with Sidebar, Breadcrumb and Footer |
 
 Both layouts use React Router's `Outlet` to render nested pages.
 
@@ -118,9 +118,15 @@ Both layouts use React Router's `Outlet` to render nested pages.
 
 - `Navbar`: Public navigation and authentication links.
 - `Sidebar`: Dashboard navigation and logout.
+- `Breadcrumb`: Route-aware navigation with links to parent pages and the current page marked with `aria-current`.
 - `Footer`: Shared application footer.
 - `Logo`: Reusable branding component with light, dark, and icon variants.
 - `AppToaster`: One responsive, dismissible notification container mounted in `main.jsx`.
+
+Protected page paths, labels, sidebar icons and role restrictions are defined in
+`src/app/dashboardRoutes.js`. The breadcrumb uses that configuration and the
+existing customer details store to show the loaded customer name, falling back
+to "Customer details" during loading or errors without additional API requests.
 
 ### Notifications
 
