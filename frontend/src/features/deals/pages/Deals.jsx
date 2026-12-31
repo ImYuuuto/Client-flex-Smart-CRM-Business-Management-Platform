@@ -141,8 +141,8 @@ export default function Deals() {
   const handleStageChange = async (id, stage) => {
     try {
       await updateDealStage(id, stage);
-    } catch (error) {
-      alert(error.response?.data?.message || "Failed to update deal stage");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 
@@ -154,8 +154,8 @@ export default function Deals() {
 
     try {
       await deleteDeal(deal.id);
-    } catch (error) {
-      alert(error.response?.data?.message || "Failed to delete deal");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 

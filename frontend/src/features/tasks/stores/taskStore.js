@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import taskService from "../services/taskServices";
 
 let generation = 0;
@@ -78,7 +79,11 @@ const taskStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await taskService.createTask(data);
+      const result = await notifyMutation(
+        () => taskService.createTask(data),
+        "Task created successfully",
+        "Failed to create task",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -101,7 +106,11 @@ const taskStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await taskService.updateTask(id, data);
+      const result = await notifyMutation(
+        () => taskService.updateTask(id, data),
+        "Task updated successfully",
+        "Failed to update task",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -121,7 +130,11 @@ const taskStore = create((set) => ({
   updateTaskStatus: async (id, status) => {
     const currentGeneration = generation;
 
-    const result = await taskService.updateTaskStatus(id, status);
+    const result = await notifyMutation(
+      () => taskService.updateTaskStatus(id, status),
+      "Task status updated successfully",
+      "Failed to update task status",
+    );
 
     if (currentGeneration !== generation) return;
 
@@ -136,7 +149,11 @@ const taskStore = create((set) => ({
   deleteTask: async (id) => {
     const currentGeneration = generation;
 
-    const result = await taskService.deleteTask(id);
+    const result = await notifyMutation(
+      () => taskService.deleteTask(id),
+      "Task deleted successfully",
+      "Failed to delete task",
+    );
 
     if (currentGeneration !== generation) return;
 

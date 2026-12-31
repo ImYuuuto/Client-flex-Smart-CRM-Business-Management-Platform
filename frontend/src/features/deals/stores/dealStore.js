@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import dealService from "../services/dealService";
 
 let generation = 0;
@@ -80,7 +81,11 @@ const dealStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await dealService.createDeal(data);
+      const result = await notifyMutation(
+        () => dealService.createDeal(data),
+        "Deal created successfully",
+        "Failed to create deal",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -103,7 +108,11 @@ const dealStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await dealService.updateDeal(id, data);
+      const result = await notifyMutation(
+        () => dealService.updateDeal(id, data),
+        "Deal updated successfully",
+        "Failed to update deal",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -126,7 +135,11 @@ const dealStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await dealService.updateDealStage(id, stage);
+      const result = await notifyMutation(
+        () => dealService.updateDealStage(id, stage),
+        "Deal stage updated successfully",
+        "Failed to update deal stage",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -149,7 +162,11 @@ const dealStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await dealService.deleteDeal(id);
+      const result = await notifyMutation(
+        () => dealService.deleteDeal(id),
+        "Deal deleted successfully",
+        "Failed to delete deal",
+      );
 
       if (currentGeneration !== generation) return;
 

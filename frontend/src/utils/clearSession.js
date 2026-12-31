@@ -7,8 +7,10 @@ import noteStore from "../features/notes/stores/noteStore";
 import activityStore from "../features/activities/stores/activityStore";
 import employeeStore from "../features/employees/stores/employeeStore";
 import taskStore from "../features/tasks/stores/taskStore";
+import { notify } from "./notifications";
 
 const clearSession = () => {
+  notify.dismiss();
   dashboardStore.getState().clearDashboard();
   taskStore.getState().clearTasks();
   customerStore.getState().clearCustomers();

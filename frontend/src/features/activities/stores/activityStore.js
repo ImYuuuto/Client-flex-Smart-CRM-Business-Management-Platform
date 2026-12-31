@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import activityService from "../services/activityService.js";
 import { sortActivities } from "../utils/activityList.js";
 
@@ -74,15 +75,27 @@ const activityStore = create((set, get) => {
       }
     },
     createActivity: (data) => mutate(
-      () => activityService.createActivity(data),
+      () => notifyMutation(
+        () => activityService.createActivity(data),
+        "Activity created successfully",
+        "Failed to create activity",
+      ),
       (activities, result) => [result.data, ...activities.filter((activity) => activity.id !== result.data.id)],
     ),
     updateActivity: (id, data) => mutate(
-      () => activityService.updateActivity(id, data),
+      () => notifyMutation(
+        () => activityService.updateActivity(id, data),
+        "Activity updated successfully",
+        "Failed to update activity",
+      ),
       (activities, result) => [result.data, ...activities.filter((activity) => activity.id !== id)],
     ),
     deleteActivity: (id) => mutate(
-      () => activityService.deleteActivity(id),
+      () => notifyMutation(
+        () => activityService.deleteActivity(id),
+        "Activity deleted successfully",
+        "Failed to delete activity",
+      ),
       (activities) => activities.filter((activity) => activity.id !== id),
     ),
     clearActivities: () => {

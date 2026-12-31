@@ -35,7 +35,6 @@ export default function Activities() {
   const [filters, setFilters] = useState(initialActivityFilters);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedActivity, setSelectedActivity] = useState(null);
-  const [mutationError, setMutationError] = useState("");
 
   useEffect(() => {
     getActivities();
@@ -101,13 +100,10 @@ export default function Activities() {
       !window.confirm(`Delete "${activity.title}"?`)
     )
       return;
-    setMutationError("");
     try {
       await deleteActivity(activity.id);
-    } catch (error) {
-      setMutationError(
-        error.response?.data?.message || "Failed to delete activity",
-      );
+    } catch {
+      // The store already displays the error toast.
     }
   };
 
@@ -151,14 +147,6 @@ export default function Activities() {
             You need an available customer before logging an activity.
           </div>
         )}
-      {mutationError && (
-        <div
-          role="alert"
-          className="rounded-lg bg-red-50 p-4 text-sm text-red-600"
-        >
-          {mutationError}
-        </div>
-      )}
 
       {!loading && !error && <ActivityStats stats={stats} />}
       <ActivityFilters

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import noteService from "../services/noteService.js";
 
 let generation = 0;
@@ -77,15 +78,27 @@ const noteStore = create((set, get) => {
       }
     },
     createNote: (data) => mutate(
-      () => noteService.createNote(data),
+      () => notifyMutation(
+        () => noteService.createNote(data),
+        "Note created successfully",
+        "Failed to create note",
+      ),
       (notes, result) => [result.data, ...notes.filter((note) => note.id !== result.data.id)],
     ),
     updateNote: (id, data) => mutate(
-      () => noteService.updateNote(id, data),
+      () => notifyMutation(
+        () => noteService.updateNote(id, data),
+        "Note updated successfully",
+        "Failed to update note",
+      ),
       (notes, result) => notes.map((note) => note.id === id ? result.data : note),
     ),
     deleteNote: (id) => mutate(
-      () => noteService.deleteNote(id),
+      () => notifyMutation(
+        () => noteService.deleteNote(id),
+        "Note deleted successfully",
+        "Failed to delete note",
+      ),
       (notes) => notes.filter((note) => note.id !== id),
     ),
     clearNotes: () => {

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import customerService from "../services/customerService";
+import { notifyMutation } from "../../../utils/notifications";
 
 let generation = 0;
 let pageVersion = 0;
@@ -60,7 +61,8 @@ const customerDetailsStore = create((set, get) => ({
     set({ submitting: true, mutationError: null });
 
     try {
-      await customerService.getCustomerById(customerId);
+      await notifyMutation(() => customerService.getCustomerById(customerId),
+        null, "Unable to verify customer access");
       if (!isCurrent()) return;
 
       const result = await operation();

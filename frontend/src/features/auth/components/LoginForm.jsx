@@ -24,6 +24,7 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     const validation = loginSchema.safeParse(formData);
 
     if (!validation.success) {
@@ -40,8 +41,8 @@ const LoginForm = () => {
     setErrors({});
 
     try {
-      await login(validation.data);
-      navigate("/dashboard", { replace: true });
+      const result = await login(validation.data);
+      if (result) navigate("/dashboard", { replace: true });
     } catch (error) {
       setErrors({
         general: error.response?.data?.message || "Login failed",

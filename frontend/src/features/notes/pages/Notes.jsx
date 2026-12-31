@@ -20,7 +20,6 @@ export default function Notes() {
   const [filters, setFilters] = useState(initialFilters);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedNote, setSelectedNote] = useState(null);
-  const [mutationError, setMutationError] = useState("");
 
   useEffect(() => {
     getNotes();
@@ -59,11 +58,10 @@ export default function Notes() {
   };
   const handleDelete = async (note) => {
     if (!canModify(note) || submitting || !window.confirm(`Delete "${note.title}"?`)) return;
-    setMutationError("");
     try {
       await deleteNote(note.id);
-    } catch (error) {
-      setMutationError(error.response?.data?.message || "Failed to delete note");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 
@@ -87,7 +85,6 @@ export default function Notes() {
       {!optionsLoading && !optionsError && customers.length === 0 && !loading && (
         <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-700">You need an available customer before creating a note.</div>
       )}
-      {mutationError && <div role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-600">{mutationError}</div>}
       <NoteFilters filters={filters} onChange={setFilters} customers={filterCustomers} />
       {loading ? (
         <p className="py-16 text-center text-slate-500">Loading notes...</p>

@@ -164,8 +164,8 @@ const Tasks = () => {
 
     try {
       await deleteTask(id);
-    } catch (error) {
-      alert(error.response?.data?.message || "Failed to delete task");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 
@@ -173,8 +173,8 @@ const Tasks = () => {
   const handleComplete = async (id) => {
     try {
       await updateTaskStatus(id, "completed");
-    } catch (error) {
-      alert(error.response?.data?.message || "Failed to complete task");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 
