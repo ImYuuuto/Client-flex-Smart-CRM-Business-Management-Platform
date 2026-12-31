@@ -6,7 +6,11 @@ All notable changes to Client Flex will be documented in this file.
 
 ### Added
 
+- Show/hide password toggle across authentication and employee management forms.
+
 ### Changed
+
+- Migrated task and customer form validation to Zod for consistent validation across frontend modules.
 
 ### Fixed
 
