@@ -1,59 +1,12 @@
 import { NavLink } from "react-router-dom";
-import {
-  LayoutDashboard,
-  ClipboardList,
-  LogOut,
-  UserRound,
-  Users,
-  UsersRound,
-  BriefcaseBusiness,
-  StickyNote,
-  History,
-} from "lucide-react";
+import { LogOut, UserRound } from "lucide-react";
+import { dashboardRoutes } from "../app/dashboardRoutes";
 import Logo from "./Logo";
 
 const Sidebar = ({ user, onLogout }) => {
-  const links = [
-    { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard, roles: ["admin", "employee"] },
-    {
-      label: "Tasks",
-      path: "/tasks",
-      icon: ClipboardList,
-      roles: ["admin", "employee"],
-    },
-    {
-      label: "Deals",
-      path: "/deals",
-      icon: BriefcaseBusiness,
-      roles: ["admin", "employee"],
-    },
-    {
-      label: "Customers",
-      path: "/customers",
-      icon: Users,
-      roles: ["admin", "employee"],
-    },
-    {
-      label: "Notes",
-      path: "/notes",
-      icon: StickyNote,
-      roles: ["admin", "employee"],
-    },
-    {
-      label: "Activities",
-      path: "/activities",
-      icon: History,
-      roles: ["admin", "employee"],
-    },
-    {
-      label: "Employees",
-      path: "/employees",
-      icon: UsersRound,
-      roles: ["admin"],
-    },
-  ];
-
-  const visibleLinks = links.filter((link) => link.roles.includes(user?.role));
+  const visibleLinks = dashboardRoutes.filter(
+    ({ icon, roles = ["admin", "employee"] }) => icon && roles.includes(user?.role),
+  );
 
   return (
     <aside className="sticky top-0 flex h-dvh w-16 md:w-56 lg:w-64 shrink-0 flex-col bg-slate-950 text-slate-200">
