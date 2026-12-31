@@ -108,10 +108,8 @@ const Employees = () => {
 
     try {
       await updateEmployeeStatus(employee.id, !isActive);
-    } catch (error) {
-      alert(
-        error.response?.data?.message || "Failed to update employee status",
-      );
+    } catch {
+      // The store already displays the error toast.
     }
   };
 

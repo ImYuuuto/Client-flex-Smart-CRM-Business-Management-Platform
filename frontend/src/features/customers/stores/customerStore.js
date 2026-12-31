@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import customerService from "../services/customerService";
 
 let generation = 0;
@@ -70,7 +71,11 @@ const customerStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await customerService.createCustomer(data);
+      const result = await notifyMutation(
+        () => customerService.createCustomer(data),
+        "Customer created successfully",
+        "Failed to create customer",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -92,7 +97,11 @@ const customerStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await customerService.updateCustomer(id, data);
+      const result = await notifyMutation(
+        () => customerService.updateCustomer(id, data),
+        "Customer updated successfully",
+        "Failed to update customer",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -113,7 +122,11 @@ const customerStore = create((set) => ({
   deleteCustomer: async (id) => {
     const currentGeneration = generation;
 
-    const result = await customerService.deleteCustomer(id);
+    const result = await notifyMutation(
+      () => customerService.deleteCustomer(id),
+      "Customer deleted successfully",
+      "Failed to delete customer",
+    );
 
     if (currentGeneration !== generation) return;
 

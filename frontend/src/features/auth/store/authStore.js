@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { login, register, getMe, logout } from "../services/authService";
-import { advanceSessionGeneration, getSessionGeneration } from "../../../utils/sessionGeneration";
+import {
+  advanceSessionGeneration,
+  getSessionGeneration,
+} from "../../../utils/sessionGeneration";
+import { notify, notifyMutation } from "../../../utils/notifications";
 
 const authStore = create((set) => ({
   user: null,
@@ -10,14 +14,22 @@ const authStore = create((set) => ({
 
   login: async (data) => {
     const generation = advanceSessionGeneration();
+    notify.dismiss();
     set({ loading: true, authError: null });
     try {
-      const result = await login(data);
-      if (!result?.success || !result.data?.id) throw new Error("Server temporarily unavailable");
-      if (generation === getSessionGeneration()) {
-        advanceSessionGeneration();
-        set({ user: result.data, checkingAuth: false, loading: false });
-      }
+      const result = await notifyMutation(
+        async () => {
+          const response = await login(data);
+          if (!response?.data?.id)
+            throw new Error("Server temporarily unavailable");
+          return response;
+        },
+        "Logged in successfully",
+        "Login failed. Please try again.",
+      );
+      if (generation !== getSessionGeneration()) return;
+      advanceSessionGeneration();
+      set({ user: result.data, checkingAuth: false, loading: false });
       return result;
     } finally {
       if (generation === getSessionGeneration()) set({ loading: false });
@@ -25,13 +37,17 @@ const authStore = create((set) => ({
   },
 
   register: async (data) => {
+    const generation = getSessionGeneration();
     set({ loading: true });
     try {
-      const result = await register(data);
-      if (!result?.success) throw new Error("Server temporarily unavailable");
-      return result;
+      const result = await notifyMutation(
+        () => register(data),
+        "Company registered successfully",
+        "Registration failed. Please try again.",
+      );
+      if (generation === getSessionGeneration()) return result;
     } finally {
-      set({ loading: false });
+      if (generation === getSessionGeneration()) set({ loading: false });
     }
   },
 
@@ -40,15 +56,20 @@ const authStore = create((set) => ({
     set({ checkingAuth: true, authError: null });
     try {
       const result = await getMe();
-      if (!result?.success || !result.data?.id) throw new Error("Server temporarily unavailable");
+      if (!result?.success || !result.data?.id)
+        throw new Error("Server temporarily unavailable");
       if (generation === getSessionGeneration()) set({ user: result.data });
     } catch (error) {
       if (generation !== getSessionGeneration()) return;
       if ([401, 403].includes(error.response?.status)) {
-        const { default: clearSession } = await import("../../../utils/clearSession");
+        const { default: clearSession } =
+          await import("../../../utils/clearSession");
         if (generation === getSessionGeneration()) clearSession();
       } else {
-        set({ authError: "The server is temporarily unavailable. It may be waking up. Please retry." });
+        set({
+          authError:
+            "The server is temporarily unavailable. It may be waking up. Please retry.",
+        });
       }
     } finally {
       if (generation === getSessionGeneration()) set({ checkingAuth: false });
@@ -56,14 +77,20 @@ const authStore = create((set) => ({
   },
 
   logout: async () => {
+    const generation = getSessionGeneration();
     set({ loading: true });
     try {
-      const result = await logout();
-      if (!result?.success) throw new Error("Server temporarily unavailable");
+      const result = await notifyMutation(
+        () => logout(),
+        null,
+        "Unable to log out. Please retry.",
+      );
+      if (generation !== getSessionGeneration()) return;
       advanceSessionGeneration();
-      set({ user: null, authError: null });
+      set({ user: null, authError: null, loading: false });
+      return result;
     } finally {
-      set({ loading: false });
+      if (generation === getSessionGeneration()) set({ loading: false });
     }
   },
 

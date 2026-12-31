@@ -22,6 +22,7 @@ communication, reusable components, and global state management.
 | Zod | ^4.6.7 | Input validation |
 | Recharts | ^3.11.3 | Responsive analytics charts |
 | Lucide React | ^1.94.0 | Interface icons |
+| Sonner | ^2.0.8 | Global toast notifications |
 | Oxlint | ^1.98.0 | Static code analysis |
 
 ## Folder Structure
@@ -119,6 +120,18 @@ Both layouts use React Router's `Outlet` to render nested pages.
 - `Sidebar`: Dashboard navigation and logout.
 - `Footer`: Shared application footer.
 - `Logo`: Reusable branding component with light, dark, and icon variants.
+- `AppToaster`: One responsive, dismissible notification container mounted in `main.jsx`.
+
+### Notifications
+
+`src/utils/notifications.js` provides success, error, warning and informational
+notifications. Feature stores call `notifyMutation` around user-triggered API
+mutations; the contact form uses the same helper directly. Customer details
+reuse those store actions. Structured API errors are shown when safe, with
+rate limits presented as warnings. Inline form validation and read errors
+remain in their existing components. Background reads do not create toasts;
+session generation checks suppress late notifications and session cleanup
+dismisses existing ones.
 
 ### Feature Components
 

@@ -149,8 +149,8 @@ const Customers = () => {
 
     try {
       await deleteCustomer(id);
-    } catch (error) {
-      alert(error.response?.data?.message || "Failed to delete customer");
+    } catch {
+      // The store already displays the error toast.
     }
   };
 

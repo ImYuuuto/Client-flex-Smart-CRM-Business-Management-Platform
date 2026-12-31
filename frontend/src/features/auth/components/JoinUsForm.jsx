@@ -50,6 +50,7 @@ const JoinUsForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setErrors({});
 
     const result = registerSchema.safeParse(formData);
@@ -66,8 +67,8 @@ const JoinUsForm = () => {
     }
 
     try {
-      await register(result.data);
-      navigate("/login", { replace: true });
+      const response = await register(result.data);
+      if (response) navigate("/login", { replace: true });
     } catch (error) {
       const message = error.response?.data?.message;
 

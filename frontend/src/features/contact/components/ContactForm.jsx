@@ -1,6 +1,7 @@
 import { useState } from "react";
 import contactService from "../services/contactService";
 import { validateContactForm } from "../validation/contactSchema";
+import { notifyMutation } from "../../../utils/notifications";
 
 const initialForm = { name: "", email: "", company: "", message: "" };
 
@@ -31,8 +32,8 @@ const ContactForm = () => {
     setErrors({});
     setSubmitting(true);
     try {
-      const response = await contactService.sendMessage(result.data);
-      if (!response?.success) throw new Error("Server temporarily unavailable");
+      const response = await notifyMutation(() => contactService.sendMessage(result.data),
+        "Message submitted successfully", "Unable to send your message. Please try again.");
       setFeedback({ success: true, message: response.message });
       setForm(initialForm);
     } catch (error) {

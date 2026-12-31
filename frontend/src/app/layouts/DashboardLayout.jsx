@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import authStore from "../../features/auth/store/authStore";
+import { notify } from "../../utils/notifications";
+import { getSessionGeneration } from "../../utils/sessionGeneration";
 
 import Footer from "../../shared/Footer";
 import Sidebar from "../../shared/Sidebar";
@@ -14,10 +16,14 @@ const DashboardLayout = () => {
   const handleLogout = async () => {
     setLogoutError("");
     try {
-      await logout();
+      const result = await logout();
+      if (!result) return;
 
+      const generation = getSessionGeneration();
       const { default: clearSession } = await import("../../utils/clearSession");
+      if (generation !== getSessionGeneration()) return;
       clearSession();
+      notify.success("Logged out successfully");
 
       navigate("/login", { replace: true });
     } catch {

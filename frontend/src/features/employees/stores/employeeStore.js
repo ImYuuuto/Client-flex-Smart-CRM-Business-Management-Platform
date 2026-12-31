@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { notifyMutation } from "../../../utils/notifications";
 import employeeService from "../services/employeeService";
 
 let generation = 0;
@@ -44,7 +45,11 @@ const employeeStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await employeeService.createEmployee(data);
+      const result = await notifyMutation(
+        () => employeeService.createEmployee(data),
+        "Employee created successfully",
+        "Failed to create employee",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -66,7 +71,11 @@ const employeeStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await employeeService.updateEmployee(id, data);
+      const result = await notifyMutation(
+        () => employeeService.updateEmployee(id, data),
+        "Employee updated successfully",
+        "Failed to update employee",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -90,7 +99,11 @@ const employeeStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await employeeService.updateEmployeeStatus(id, isActive);
+      const result = await notifyMutation(
+        () => employeeService.updateEmployeeStatus(id, isActive),
+        "Employee status updated successfully",
+        "Failed to update employee status",
+      );
 
       if (currentGeneration !== generation) return;
 
@@ -114,7 +127,11 @@ const employeeStore = create((set) => ({
     set({ submitting: true });
 
     try {
-      const result = await employeeService.resetEmployeePassword(id, password);
+      const result = await notifyMutation(
+        () => employeeService.resetEmployeePassword(id, password),
+        "Password reset successfully",
+        "Failed to reset employee password",
+      );
 
       if (currentGeneration !== generation) return;
 
