@@ -5,7 +5,7 @@ All notable changes to Client Flex will be documented in this file.
 ## [Unreleased]
 
 ### Added
-
+- Show/hide password toggle across authentication and employee management forms.
 ### Changed
 
 ### Fixed
