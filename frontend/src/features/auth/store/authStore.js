@@ -127,6 +127,10 @@ const authStore = create((set, get) => ({
     }
   },
 
+  setCompanyName: (company_name) => {
+    set((state) => state.user ? { user: { ...state.user, company_name } } : {});
+  },
+
   clearAuth: () => {
     advanceSessionGeneration();
     set({ user: null, loading: false, checkingAuth: false, authError: null });

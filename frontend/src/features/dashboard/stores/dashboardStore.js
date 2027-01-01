@@ -33,6 +33,12 @@ const dashboardStore = create((set, get) => ({
       if (isCurrent()) set({ loading: false });
     }
   },
+  setCompanyName: (name) => {
+    const { data, loading } = get();
+    if (data) set({ data: { ...data, company: { ...data.company, name } } });
+    // An in-flight dashboard response could still contain the previous name.
+    if (loading) get().getDashboard();
+  },
   clearDashboard: () => {
     generation++;
     requestVersion++;

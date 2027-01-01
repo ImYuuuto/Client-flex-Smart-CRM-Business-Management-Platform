@@ -3,9 +3,9 @@ import DashboardPeriodFilter from "./DashboardPeriodFilter";
 
 const DashboardHeader = ({ name, company, period, onPeriodChange, onRefresh, loading }) => (
   <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <p className="text-sm font-medium text-sky-700">{company || "Dashboard"}</p>
-      <h1 className="break-words text-2xl font-bold text-slate-900">Welcome, {name}</h1>
+    <div className="min-w-0">
+      <p className="wrap-break-words text-sm font-medium text-sky-700">{company || "Dashboard"}</p>
+      <h1 className="wrap-break-words text-2xl font-bold text-slate-900">Welcome, {name}</h1>
     </div>
     <div className="flex flex-wrap gap-2">
       <DashboardPeriodFilter period={period} onChange={onPeriodChange} />

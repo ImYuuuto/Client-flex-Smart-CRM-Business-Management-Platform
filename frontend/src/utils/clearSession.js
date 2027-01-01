@@ -7,6 +7,7 @@ import noteStore from "../features/notes/stores/noteStore";
 import activityStore from "../features/activities/stores/activityStore";
 import employeeStore from "../features/employees/stores/employeeStore";
 import taskStore from "../features/tasks/stores/taskStore";
+import companyStore from "../features/settings/stores/companyStore";
 import { notify } from "./notifications";
 
 const clearSession = () => {
@@ -20,6 +21,7 @@ const clearSession = () => {
   dealStore.getState().clearDeals();
   noteStore.getState().clearNotes();
   activityStore.getState().clearActivities();
+  companyStore.getState().clearCompany();
 };
 
 export default clearSession;
