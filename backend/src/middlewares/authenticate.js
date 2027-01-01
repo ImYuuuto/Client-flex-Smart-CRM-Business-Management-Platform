@@ -4,7 +4,7 @@ import AppError from "../utils/AppError.js";
 import protectDemo from "./protectDemo.js";
 
 const authenticate = async (req, res, next) => {
-  const token = req.cookie8s?.token;
+  const token = req.cookies?.token;
 
   if (!token) {
     throw new AppError("Unauthorized", 401);
