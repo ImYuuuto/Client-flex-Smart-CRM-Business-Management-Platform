@@ -30,7 +30,10 @@ const findUserById = async (id) => {
 export const registerUser = async (data) => {
   const { company, admin } = data;
 
-  const hashedPassword = await bcrypt.hash(admin.password, env.BCRYPT_SALT_ROUNDS);
+  const hashedPassword = await bcrypt.hash(
+    admin.password,
+    env.BCRYPT_SALT_ROUNDS,
+  );
   const connection = await db.getConnection();
 
   try {
@@ -179,4 +182,46 @@ export const getCurrentUser = async (id) => {
   const { is_active, company_active, ...safeUser } = user;
 
   return { ...safeUser, is_demo: isDemoCompany(safeUser.company_id) };
+};
+
+// CHANGE PERSONAL PASSWORD
+
+export const changeUserPassword = async (
+  { currentPassword, newPassword },
+  user,
+) => {
+  const [rows] = await db.execute(
+    `SELECT u.password
+     FROM users u
+     INNER JOIN companies c ON u.company_id = c.id
+     WHERE u.id = ? AND u.company_id = ? AND u.token_version = ?
+       AND u.is_active = 1 AND c.is_active = 1`,
+    [user.id, user.company_id, user.token_version],
+  );
+
+  if (!rows.length) {
+    throw new AppError("Session expired. Please log in again.", 401);
+  }
+
+  if (!(await bcrypt.compare(currentPassword, rows[0].password))) {
+    throw new AppError("Current password is incorrect", 400);
+  }
+
+  const hashedPassword = await bcrypt.hash(newPassword, env.BCRYPT_SALT_ROUNDS);
+
+  // Only the session version that was verified can change the password.
+  const [result] = await db.execute(
+    `UPDATE users
+     SET password = ?, token_version = token_version + 1
+     WHERE id = ? AND company_id = ? AND token_version = ? AND is_active = 1
+       AND EXISTS (
+         SELECT 1 FROM companies
+         WHERE companies.id = users.company_id AND is_active = 1
+       )`,
+    [hashedPassword, user.id, user.company_id, user.token_version],
+  );
+
+  if (result.affectedRows !== 1) {
+    throw new AppError("Session expired. Please log in again.", 401);
+  }
 };

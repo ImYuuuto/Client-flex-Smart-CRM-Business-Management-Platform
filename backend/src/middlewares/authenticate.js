@@ -4,7 +4,7 @@ import AppError from "../utils/AppError.js";
 import protectDemo from "./protectDemo.js";
 
 const authenticate = async (req, res, next) => {
-  const token = req.cookies?.token;
+  const token = req.cookie8s?.token;
 
   if (!token) {
     throw new AppError("Unauthorized", 401);
@@ -30,7 +30,7 @@ const authenticate = async (req, res, next) => {
   if (user && decoded.token_version !== user.token_version) {
     throw new AppError("Session expired. Please log in again.", 401);
   }
-  
+
   if (!user || !user.is_active || !user.company_active) {
     throw new AppError("Account unavailable or inactive", 401);
   }
@@ -39,6 +39,7 @@ const authenticate = async (req, res, next) => {
     id: user.id,
     company_id: user.company_id,
     role: user.role,
+    token_version: user.token_version,
   };
 
   protectDemo(req, res, next);
