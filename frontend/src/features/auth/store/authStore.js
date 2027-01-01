@@ -1,12 +1,18 @@
 import { create } from "zustand";
-import { login, register, getMe, logout } from "../services/authService";
+import {
+  login,
+  register,
+  getMe,
+  logout,
+  changePassword,
+} from "../services/authService";
 import {
   advanceSessionGeneration,
   getSessionGeneration,
 } from "../../../utils/sessionGeneration";
 import { notify, notifyMutation } from "../../../utils/notifications";
 
-const authStore = create((set) => ({
+const authStore = create((set, get) => ({
   user: null,
   loading: false,
   checkingAuth: true,
@@ -88,6 +94,33 @@ const authStore = create((set) => ({
       if (generation !== getSessionGeneration()) return;
       advanceSessionGeneration();
       set({ user: null, authError: null, loading: false });
+      return result;
+    } finally {
+      if (generation === getSessionGeneration()) set({ loading: false });
+    }
+  },
+
+  changePassword: async (data) => {
+    if (get().loading || !get().user || get().user.is_demo) return;
+    const generation = getSessionGeneration();
+    set({ loading: true });
+    try {
+      const { default: clearSession } =
+        await import("../../../utils/clearSession");
+      if (generation !== getSessionGeneration()) return;
+
+      const result = await notifyMutation(
+        () => changePassword(data),
+        null,
+        "Unable to change password. Please try again.",
+      );
+      if (generation !== getSessionGeneration()) return;
+
+      clearSession();
+      // Session cleanup dismisses old notifications, so show success afterward.
+      notify.success(
+        result.message || "Password changed successfully. Please log in again.",
+      );
       return result;
     } finally {
       if (generation === getSessionGeneration()) set({ loading: false });
