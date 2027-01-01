@@ -121,6 +121,7 @@ Base URL: `http://localhost:5001/api`
 | POST | /auth/login | Public |
 | POST | /auth/logout | Session |
 | GET | /auth/me | Authenticated |
+| PATCH | /auth/password | Admin, Employee (own account, non-demo) |
 
 ### Tasks
 
@@ -249,10 +250,20 @@ previously issued authentication tokens.
 - JWTs contain the user's current token version.
 - Authentication middleware compares the JWT version
   with the database version on every protected request.
-- Password resets and account deactivation increment
+- Password changes, password resets and account deactivation increment
   the token version.
 - Revoked tokens receive a 401 Unauthorized response.
 - Reactivating an account does not restore revoked tokens.
+
+`PATCH /auth/password` accepts `currentPassword` and `newPassword` (minimum
+8 characters, maximum 72 UTF-8 bytes). It verifies the current password and
+rejects an identical new password with HTTP 400, without signing the user out.
+The account is taken from the authenticated session; the password hash and
+token version are updated atomically only if the session version is still
+current. Success clears the authentication cookie and revokes all sessions.
+Demo accounts are blocked. Attempts are limited to 5 per account and 30 per
+IP per 15 minutes (HTTP 429). Run the isolated password-change tests with
+`node --test test/authPassword.test.js` from the backend directory.
 
 ### Dashboard & Analytics
 

@@ -11,19 +11,19 @@ communication, reusable components, and global state management.
 
 ## Technologies and Dependencies
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| React | ^19.3.1 | Component-based UI development |
-| Vite | ^8.4.5 | Development and build tool |
-| Tailwind CSS | ^4.3.5 | Interface styling |
-| React Router DOM | ^7.18.8 | Routing and navigation |
-| Zustand | ^5.1.0 | Global state management |
-| Axios | ^1.22.0 | REST API communication |
-| Zod | ^4.6.7 | Input validation |
-| Recharts | ^3.11.3 | Responsive analytics charts |
-| Lucide React | ^1.94.0 | Interface icons |
-| Sonner | ^2.0.8 | Global toast notifications |
-| Oxlint | ^1.98.0 | Static code analysis |
+| Technology       | Version | Purpose                        |
+| ---------------- | ------- | ------------------------------ |
+| React            | ^19.3.1 | Component-based UI development |
+| Vite             | ^8.4.5  | Development and build tool     |
+| Tailwind CSS     | ^4.3.5  | Interface styling              |
+| React Router DOM | ^7.18.8 | Routing and navigation         |
+| Zustand          | ^5.1.0  | Global state management        |
+| Axios            | ^1.22.0 | REST API communication         |
+| Zod              | ^4.6.7  | Input validation               |
+| Recharts         | ^3.11.3 | Responsive analytics charts    |
+| Lucide React     | ^1.94.0 | Interface icons                |
+| Sonner           | ^2.0.8  | Global toast notifications     |
+| Oxlint           | ^1.98.0 | Static code analysis           |
 
 ## Folder Structure
 
@@ -93,12 +93,12 @@ flowchart TD
 
 ## Available npm Scripts
 
-| Command | Description |
-|---------|-------------|
-| npm run dev | Start the development server |
-| npm run build | Generate the production build |
-| npm run lint | Analyze source code |
-| npm run preview | Preview the production build |
+| Command         | Description                   |
+| --------------- | ----------------------------- |
+| npm run dev     | Start the development server  |
+| npm run build   | Generate the production build |
+| npm run lint    | Analyze source code           |
+| npm run preview | Preview the production build  |
 
 ## Components and Layouts
 
@@ -107,9 +107,9 @@ components to reduce duplication and maintain consistency.
 
 ### Application Layouts
 
-| Layout | Responsibility |
-|--------|----------------|
-| PublicLayout | Public pages with Navbar and Footer |
+| Layout          | Responsibility                                      |
+| --------------- | --------------------------------------------------- |
+| PublicLayout    | Public pages with Navbar and Footer                 |
 | DashboardLayout | Protected pages with Sidebar, Breadcrumb and Footer |
 
 Both layouts use React Router's `Outlet` to render nested pages.
@@ -164,6 +164,16 @@ to the user's role and permissions.
 Frontend route guards improve navigation and user experience,
 while the backend remains responsible for enforcing authorization.
 
+### Personal Security Settings
+
+`/settings/security` is available to administrators and employees through
+the Settings navigation item. The reusable Settings layout hosts a password
+change form using the shared visibility input and Zod validation. The
+auth store calls `PATCH /auth/password`, clears session data on success,
+then shows a confirmation toast while the protected route redirects to
+login. An incorrect current password stays on the form; demo accounts
+cannot submit changes.
+
 ### Notes Management
 
 The protected `/notes` page is available to administrators and employees.
@@ -211,13 +221,13 @@ a consistent visual identity across public and dashboard pages.
 
 ### Color Palette
 
-| Color | Hex | Usage |
-|-------|-----|-------|
+| Color     | Hex     | Usage                           |
+| --------- | ------- | ------------------------------- |
 | Slate 950 | #020617 | Navigation and dark backgrounds |
-| Sky 300 | #7DD3FC | Highlights and active elements |
-| Sky 600 | #0284C7 | Primary actions |
-| White | #FFFFFF | Light backgrounds and contrast |
-| Slate 500 | #64748B | Secondary text |
+| Sky 300   | #7DD3FC | Highlights and active elements  |
+| Sky 600   | #0284C7 | Primary actions                 |
+| White     | #FFFFFF | Light backgrounds and contrast  |
+| Slate 500 | #64748B | Secondary text                  |
 
 ### Branding
 
