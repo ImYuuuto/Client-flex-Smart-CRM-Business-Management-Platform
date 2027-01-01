@@ -15,6 +15,7 @@ const findUserById = async (id) => {
         u.email,
         u.role,
         u.is_active,
+        c.name AS company_name,
         c.is_active AS company_active
      FROM users u
      INNER JOIN companies c ON u.company_id = c.id
@@ -114,6 +115,7 @@ export const loginUser = async ({ email, password }) => {
         u.role,
         u.is_active,
         u.token_version,
+        c.name AS company_name,
         c.is_active AS company_active
      FROM users u
      INNER JOIN companies c ON u.company_id = c.id
