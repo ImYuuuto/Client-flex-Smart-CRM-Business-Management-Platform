@@ -123,6 +123,24 @@ Base URL: `http://localhost:5001/api`
 | GET | /auth/me | Authenticated |
 | PATCH | /auth/password | Admin, Employee (own account, non-demo) |
 
+### Company Settings
+
+| Method | Endpoint | Access |
+|--------|----------|--------|
+| GET | /company/settings | Admin |
+| PUT | /company/settings | Admin (non-demo) |
+
+Both endpoints derive the company ID from the authenticated session. PUT
+accepts only `name`, `email`, `phone`, `city` and `address`; empty optional
+fields are stored as NULL. Invalid or additional fields return 400,
+unauthenticated requests 401, forbidden requests 403 and duplicate company
+emails 409. Company emails are checked at application level because the
+existing schema has no unique constraint; simultaneous writes and existing
+registration behavior are not covered by a database uniqueness guarantee.
+Login and `/auth/me` also return the current `company_name` without changing
+the personal login email. Run `node --test test/companySettings.test.js`
+from the backend directory for isolated API tests.
+
 ### Tasks
 
 | Method | Endpoint | Access |

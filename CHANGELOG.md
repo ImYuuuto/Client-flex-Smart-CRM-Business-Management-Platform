@@ -7,6 +7,7 @@ All notable changes to Client Flex will be documented in this file.
 ### Added
 
 - Personal security settings for administrators and employees, with secure password changes and revocation of all existing sessions.
+- Administrator-only company settings with editable contact details, validation and synchronized dashboard company name.
 
 ### Changed
 
