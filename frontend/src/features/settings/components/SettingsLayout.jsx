@@ -1,8 +1,10 @@
 import { Navigate, NavLink } from "react-router-dom";
-import { ShieldCheck } from "lucide-react";
+import { Building2, ShieldCheck } from "lucide-react";
+import authStore from "../../auth/store/authStore";
 
 const sections = [
   { label: "Security", path: "/settings/security", icon: ShieldCheck },
+  { label: "Company", path: "/settings/company", icon: Building2, adminOnly: true },
 ];
 
 export function SettingsIndex() {
@@ -10,6 +12,7 @@ export function SettingsIndex() {
 }
 
 export default function SettingsLayout({ children }) {
+  const isAdmin = authStore((state) => state.user?.role === "admin");
   return (
     <div className="min-w-0 space-y-6">
       <header>
@@ -23,7 +26,7 @@ export default function SettingsLayout({ children }) {
           aria-label="Settings sections"
           className="shrink-0 rounded-xl border border-slate-200 bg-white p-2 lg:w-52"
         >
-          {sections.map(({ label, path, icon: Icon }) => (
+          {sections.filter((section) => !section.adminOnly || isAdmin).map(({ label, path, icon: Icon }) => (
             <NavLink
               key={path}
               to={path}

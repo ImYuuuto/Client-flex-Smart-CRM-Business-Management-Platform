@@ -17,6 +17,7 @@ import Deals from "../features/deals/pages/Deals";
 import Notes from "../features/notes/pages/Notes";
 import Activities from "../features/activities/pages/Activities";
 import Security from "../features/settings/pages/Security";
+import Company from "../features/settings/pages/Company";
 import { SettingsIndex } from "../features/settings/components/SettingsLayout";
 
 const Dashboard = lazy(() => import("../features/dashboard/pages/Dashboard"));
@@ -34,4 +35,5 @@ export const dashboardRoutes = [
   { path: "/employees", label: "Employees", icon: UsersRound, roles: ["admin"], Component: Employees },
   { path: "/settings", label: "Settings", icon: Settings, Component: SettingsIndex },
   { path: "/settings/security", label: "Security", parent: "/settings", Component: Security },
+  { path: "/settings/company", label: "Company", parent: "/settings", roles: ["admin"], Component: Company },
 ];

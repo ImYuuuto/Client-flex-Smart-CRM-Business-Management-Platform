@@ -174,6 +174,15 @@ then shows a confirmation toast while the protected route redirects to
 login. An incorrect current password stays on the form; demo accounts
 cannot submit changes.
 
+### Company Settings
+
+The admin-only `/settings/company` page loads and updates company contact
+information through the settings service and Zustand store. It supports
+saving, resetting unsaved edits, inline validation, skeletons, retry and
+toasts. Demo administrators can view but cannot edit company information.
+Successful updates synchronize the company name in the auth and dashboard
+stores; the settings store clears on logout.
+
 ### Notes Management
 
 The protected `/notes` page is available to administrators and employees.

@@ -18,7 +18,7 @@ const Dashboard = () => {
     <div className="min-w-0 space-y-6">
       <DashboardHeader
         name={user?.name || "User"}
-        company={data?.company.name}
+        company={data?.company?.name || user?.company_name}
         period={period}
         onPeriodChange={setPeriod}
         onRefresh={getDashboard}
