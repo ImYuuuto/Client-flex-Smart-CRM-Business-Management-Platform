@@ -1,4 +1,9 @@
-import { getCurrentUser, loginUser, registerUser } from "./auth.service.js";
+import {
+  getCurrentUser,
+  loginUser,
+  registerUser,
+  changeUserPassword,
+} from "./auth.service.js";
 import env from "../../config/env.js";
 
 const cookieOptions = {
@@ -59,5 +64,14 @@ export const logout = (req, res) => {
   return res.status(200).json({
     success: true,
     message: "Logged out successfully",
+  });
+};
+
+export const changePassword = async (req, res) => {
+  await changeUserPassword(req.body, req.user);
+  res.clearCookie("token", cookieOptions);
+  res.status(200).json({
+    success: true,
+    message: "Password changed successfully. Please log in again.",
   });
 };

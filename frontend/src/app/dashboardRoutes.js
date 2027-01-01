@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   StickyNote,
   History,
+  Settings,
 } from "lucide-react";
 import Tasks from "../features/tasks/pages/Tasks";
 import Customers from "../features/customers/pages/Customers";
@@ -15,6 +16,8 @@ import Employees from "../features/employees/pages/Employees";
 import Deals from "../features/deals/pages/Deals";
 import Notes from "../features/notes/pages/Notes";
 import Activities from "../features/activities/pages/Activities";
+import Security from "../features/settings/pages/Security";
+import { SettingsIndex } from "../features/settings/components/SettingsLayout";
 
 const Dashboard = lazy(() => import("../features/dashboard/pages/Dashboard"));
 
@@ -29,4 +32,6 @@ export const dashboardRoutes = [
   { path: "/notes", label: "Notes", icon: StickyNote, Component: Notes },
   { path: "/activities", label: "Activities", icon: History, Component: Activities },
   { path: "/employees", label: "Employees", icon: UsersRound, roles: ["admin"], Component: Employees },
+  { path: "/settings", label: "Settings", icon: Settings, Component: SettingsIndex },
+  { path: "/settings/security", label: "Security", parent: "/settings", Component: Security },
 ];
